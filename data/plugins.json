@@ -3,14 +3,42 @@
     "id": "kr-ai-mcp",
     "name": "KR AI MCP",
     "slug": "kr_ai_mcp",
+    "version": "1.0.7",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "category": "automation",
     "categoryLabel": "Tự động hóa",
-    "description": "Kết nối SketchUp với các công cụ AI qua MCP, hỗ trợ đưa thao tác mô hình vào quy trình làm việc thông minh hơn.",
-    "status": "Đang phát triển",
+    "description": "Plugin độc lập kết nối AI (Claude Desktop, ChatGPT Codex, Gemini Antigravity) trực tiếp vào Hệ sinh thái KR và SketchUp qua cầu nối MCP cục bộ.",
+    "status": "Bản thử nghiệm v1.0.7",
     "symbol": "ai",
     "tone": "orange",
-    "tags": ["AI", "MCP", "Quy trình"],
-    "archive": { "packages": [], "documents": [] }
+    "tags": ["AI", "MCP", "v1.0.7", "RBZ"],
+    "archive": {
+      "packages": [
+        {
+          "label": "Tải xuống kr_ai_mcp_v1.0.7.rbz",
+          "meta": "v1.0.7 · 2,62 MB · Gói cài đặt SketchUp (.rbz)",
+          "href": "./downloads/kr_ai_mcp_v1.0.7.rbz",
+          "download": "kr_ai_mcp_v1.0.7.rbz",
+          "primary": true
+        }
+      ],
+      "documents": []
+    },
+    "guide": {
+      "title": "Hướng dẫn cài đặt & sử dụng nhanh",
+      "steps": [
+        "Tải tệp kr_ai_mcp_v1.0.7.rbz bằng nút Tải xuống ở trên (không cần giải nén thủ công).",
+        "Mở SketchUp, vào Extensions → Extension Manager (trên bản cũ hơn là Window → Extension Manager).",
+        "Nhấn Install Extension, chọn tệp kr_ai_mcp_v1.0.7.rbz vừa tải và xác nhận cài đặt.",
+        "Khởi động lại SketchUp (nếu cần), sau đó mở bảng KR AI MCP từ thanh công cụ hoặc menu Extensions → KR AI MCP.",
+        "Bật cầu nối MCP cục bộ trong bảng KR AI MCP và kết nối với Claude Desktop, ChatGPT Codex hoặc Gemini Antigravity theo hướng dẫn tích hợp sẵn trong plugin."
+      ],
+      "notes": [
+        "Đây là bản nén tạm (v1.0.7) để cài đặt và thử nghiệm nhanh trực tuyến; tương thích SketchUp 2021 – 2026.",
+        "Hỗ trợ làm việc độc lập với SketchUp và đồng bộ trực tiếp với các plugin trong hệ sinh thái KR (KR Architect, KR Layout, KR-Build).",
+        "Nếu máy đã cài phiên bản cũ, hãy gỡ hoặc cài đè rồi khởi động lại SketchUp để nạp phiên bản mới."
+      ]
+    }
   },
   {
     "id": "kr-architect",
