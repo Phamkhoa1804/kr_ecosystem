@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f7">
+  <meta name="description" content="KR Ecosystem — nơi tập hợp các công cụ SketchUp do KR phát triển.">
+  <title>KR Ecosystem — Công cụ SketchUp từ KR</title>
+  <link rel="icon" type="image/svg+xml" href="assets/kr-khoareal-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="KR Ecosystem, về đầu trang">
+      <span class="brand-mark"><img src="assets/kr-khoareal-mark.svg" alt=""></span>
+      <span class="brand-word"><span class="brand-khoareal">KHOAREAL</span><span class="brand-product">KR Ecosystem<i></i></span></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="nav-link is-current" href="#plugins">Plugin SketchUp</a>
+      <a class="nav-link" href="#how-it-works">Cách sử dụng</a>
+      <a class="nav-link" href="#tutorials">Hướng dẫn</a>
+      <a class="nav-link" href="#contact">Liên hệ</a>
+    </nav>
+    <a class="topbar-cta" href="#plugins">Xem plugin <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Điều hướng di động" hidden>
+    <a href="#plugins">Plugin SketchUp</a><a href="#how-it-works">Cách sử dụng</a><a href="#tutorials">Hướng dẫn</a><a href="#contact">Liên hệ</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> PLUGIN SKETCHUP · HỆ SINH THÁI KR</p>
+        <h1 id="hero-title">Làm việc tốt hơn<br><span>cùng công cụ KR.</span></h1>
+        <p class="hero-description">Các plugin SketchUp cho kiến trúc, mái, xây dựng và kết cấu — được phát triển trong hệ sinh thái KhoaReal.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#plugins">Xem plugin <span aria-hidden="true">↘</span></a>
+          <a class="button button-ghost" href="#how-it-works">Cách sử dụng</a>
+        </div>
+        <p class="hero-version">DANH MỤC ĐANG PHÁT TRIỂN <span></span> THÔNG TIN SẢN PHẨM ĐƯỢC CẬP NHẬT DẦN</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-logo-tile"><img src="assets/kr-khoareal-mark.svg" alt=""><span>KHOAREAL</span></div>
+        <div class="hero-product-label"><span class="live-dot"></span> SKETCHUP PLUGINS <b>KR</b></div>
+        <div class="hero-coordinate">10°46' N<br>106°42' E</div>
+      </div>
+      <div class="hero-foot"><span>THIẾT KẾ</span><span class="hero-foot-line"></span><span>KIẾN TRÚC</span><span class="hero-foot-line"></span><span>TRIỂN KHAI</span></div>
+    </section>
+
+    <section class="intro-strip" aria-label="Giới thiệu thư viện KR">
+      <div><span class="intro-number">01</span><p><b>Một thư viện</b><small>Các plugin SketchUp từ KR</small></p></div>
+      <span class="intro-divider"></span>
+      <div><span class="intro-number">05</span><p><b>Sản phẩm KR</b><small>Danh mục hiện tại</small></p></div>
+      <span class="intro-divider"></span>
+      <div><span class="intro-number intro-plus">+</span><p><b>Đang mở rộng</b><small>Sản phẩm mới sẽ được thêm</small></p></div>
+      <a href="#plugins">Duyệt thư viện <span>↘</span></a>
+    </section>
+
+    <section class="catalog-section" id="plugins" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">DANH MỤC SẢN PHẨM</p><h2 id="catalog-title">Plugin SketchUp<br class="small-break"> của KR.</h2></div>
+        <p class="section-intro">Tìm hiểu các công cụ đang được phát triển cho từng phần trong quy trình thiết kế và triển khai.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="filter-wrap" role="group" aria-label="Lọc theo lĩnh vực" id="filters">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Tất cả <span id="all-count">05</span></button>
+          <button class="filter-chip" type="button" data-filter="architecture" aria-pressed="false">Kiến trúc</button>
+          <button class="filter-chip" type="button" data-filter="roofing" aria-pressed="false">Mái</button>
+          <button class="filter-chip" type="button" data-filter="structure" aria-pressed="false">Kết cấu</button>
+          <button class="filter-chip" type="button" data-filter="building" aria-pressed="false">Xây dựng</button>
+          <button class="filter-chip" type="button" data-filter="automation" aria-pressed="false">Tự động hóa</button>
+        </div>
+        <label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Tìm plugin</span><input id="plugin-search" type="search" placeholder="Tìm plugin..." autocomplete="off"><kbd>/</kbd></label>
+      </div>
+      <div class="catalog-controls">
+        <p class="results-meta" id="result-count" aria-live="polite" aria-atomic="true">Đang tải thư viện...</p>
+        <div class="catalog-view-tools">
+          <label class="sort-control"><span>Sắp xếp</span><select id="plugin-sort" aria-label="Sắp xếp plugin"><option value="featured">Thứ tự hệ sinh thái</option><option value="name">Tên A–Z</option></select></label>
+          <div class="view-switch" role="group" aria-label="Kiểu hiển thị">
+            <button type="button" class="view-button is-selected" data-view="grid" aria-pressed="true" aria-label="Hiển thị dạng lưới"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg></button>
+            <button type="button" class="view-button" data-view="list" aria-pressed="false" aria-label="Hiển thị dạng danh sách"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.5" cy="5" r=".8"/><circle cx="3.5" cy="10" r=".8"/><circle cx="3.5" cy="15" r=".8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="plugin-grid" id="plugin-grid" aria-busy="true"></div>
+      <div class="empty-state" id="empty-state" hidden><svg class="empty-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="8"/><path d="m19.5 19.5 6 6M8 13.5h11"/></svg><h3>Chưa tìm thấy plugin phù hợp</h3><p>Thử từ khóa khác hoặc chọn “Tất cả” để xem lại thư viện.</p><button class="text-button" id="clear-search" type="button">Xóa bộ lọc <span>↗</span></button></div>
+    </section>
+
+    <section class="workflow" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="workflow-intro"><p class="section-kicker">BẮT ĐẦU VỚI KR</p><h2 id="workflow-title">Tìm hiểu plugin<br>qua ba bước.</h2><p>Thư viện giúp bạn khám phá sản phẩm và thông tin hiện có. Tệp cài đặt sẽ được bổ sung sau.</p></div>
+      <div class="workflow-steps">
+        <article class="workflow-step"><span class="step-index">01</span><div class="step-icon step-search" aria-hidden="true"><i></i></div><h3>Chọn lĩnh vực</h3><p>Lọc danh mục hoặc tìm theo tên plugin phù hợp.</p></article>
+        <article class="workflow-step"><span class="step-index">02</span><div class="step-icon step-info" aria-hidden="true"><i>i</i></div><h3>Xem thông tin</h3><p>Đọc mô tả và trạng thái của từng sản phẩm KR.</p></article>
+        <article class="workflow-step"><span class="step-index">03</span><div class="step-icon step-ready" aria-hidden="true"><i>↗</i></div><h3>Chọn plugin</h3><p>Thông tin tải và cài đặt sẽ xuất hiện khi sẵn sàng.</p></article>
+      </div>
+    </section>
+
+    <section class="archive-band" aria-labelledby="archive-title">
+      <div class="archive-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 10.5h8l2.4 2.8H27v12H5z"/><path d="M5 10.5V7h9l2.2 2.5M12 18h8M12 21.5h5"/></svg></div>
+      <div class="archive-copy"><p class="section-kicker">THƯ VIỆN & LƯU TRỮ</p><h2 id="archive-title">Thông tin gọn gàng. Gói plugin sẽ được bổ sung.</h2><p>Danh mục hiện lưu thông tin sản phẩm; khu vực gói cài đặt và tài liệu sẽ hiển thị khi có tệp lưu trữ.</p></div>
+      <div class="archive-count"><strong id="archive-count">05</strong><span>mục trong<br>thư viện</span></div>
+    </section>
+
+    <section class="tutorials" id="tutorials" aria-labelledby="tutorial-title">
+      <div class="tutorial-heading"><div><p class="section-kicker">HƯỚNG DẪN</p><h2 id="tutorial-title">Từng bước, rõ ràng.</h2></div><p>Hướng dẫn sử dụng sẽ được bổ sung theo từng sản phẩm.</p></div>
+      <div class="tutorial-panel"><div class="tutorial-play" aria-hidden="true">▶</div><div><span>THƯ VIỆN VIDEO KR</span><h3>Nội dung hướng dẫn đang được chuẩn bị.</h3><p>Khi có video và tài liệu cho plugin, chúng sẽ được giới thiệu tại đây.</p></div><span class="tutorial-index">KR / GUIDE</span></div>
+    </section>
+
+    <section class="about-section" id="contact">
+      <div class="about-mark"><img src="assets/kr-khoareal-mark.svg" alt="Logo KhoaReal"></div>
+      <div class="about-copy"><p class="section-kicker">HỆ SINH THÁI KHOAREAL</p><h2>Nhiều công cụ.<br>Một hệ sinh thái KR.</h2></div>
+      <div class="about-description"><p>KR phát triển plugin SketchUp cho kiến trúc, xây dựng, mái và kết cấu. Danh mục sẽ được mở rộng khi có sản phẩm mới.</p><a class="button button-primary" href="#plugins">Xem danh mục plugin <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#top"><img src="assets/kr-khoareal-mark.svg" alt=""><span class="footer-khoareal">KHOAREAL</span><b>KR Ecosystem<i></i></b></a><p>Thư viện công cụ SketchUp thuộc hệ sinh thái KR.</p><a class="back-top" href="#top">Lên đầu trang <span>↑</span></a><small>© 2027 KR Ecosystem</small></footer>
+
+  <dialog class="plugin-dialog" id="plugin-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Đóng thông tin plugin">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

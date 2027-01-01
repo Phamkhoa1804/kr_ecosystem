@@ -1,0 +1,67 @@
+[
+  {
+    "id": "kr-ai-mcp",
+    "name": "KR AI MCP",
+    "slug": "kr_ai_mcp",
+    "category": "automation",
+    "categoryLabel": "Tự động hóa",
+    "description": "Kết nối SketchUp với các công cụ AI qua MCP, hỗ trợ đưa thao tác mô hình vào quy trình làm việc thông minh hơn.",
+    "status": "Đang phát triển",
+    "symbol": "ai",
+    "tone": "orange",
+    "tags": ["AI", "MCP", "Quy trình"],
+    "archive": { "packages": [], "documents": [] }
+  },
+  {
+    "id": "kr-architect",
+    "name": "KR Architect",
+    "slug": "kr_architect",
+    "category": "architecture",
+    "categoryLabel": "Kiến trúc",
+    "description": "Bộ công cụ hỗ trợ các tác vụ kiến trúc và triển khai mô hình trong SketchUp.",
+    "status": "Đang phát triển",
+    "symbol": "architecture",
+    "tone": "charcoal",
+    "tags": ["Kiến trúc", "Mô hình 3D"],
+    "archive": { "packages": [], "documents": [] }
+  },
+  {
+    "id": "kr-build",
+    "name": "KR Build",
+    "slug": "kr_build",
+    "category": "building",
+    "categoryLabel": "Xây dựng",
+    "description": "Công cụ hỗ trợ quy trình triển khai và xử lý các hạng mục xây dựng từ mô hình SketchUp.",
+    "status": "Đang phát triển",
+    "symbol": "build",
+    "tone": "sand",
+    "tags": ["Triển khai", "Xây dựng"],
+    "archive": { "packages": [], "documents": [] }
+  },
+  {
+    "id": "kr-smartroof",
+    "name": "KR SmartRoof",
+    "slug": "kr_smartroof",
+    "category": "roofing",
+    "categoryLabel": "Mái",
+    "description": "Bộ công cụ dành cho quy trình thiết kế và triển khai mái trong SketchUp.",
+    "status": "Đang phát triển",
+    "symbol": "roof",
+    "tone": "green",
+    "tags": ["Mái", "Kiến trúc"],
+    "archive": { "packages": [], "documents": [] }
+  },
+  {
+    "id": "kr-steel-estimator",
+    "name": "KR Steel Estimator",
+    "slug": "kr_steel_estimator",
+    "category": "structure",
+    "categoryLabel": "Kết cấu",
+    "description": "Công cụ phục vụ quy trình làm việc với hạng mục kết cấu thép và dự toán trong SketchUp.",
+    "status": "Đang phát triển",
+    "symbol": "steel",
+    "tone": "blue",
+    "tags": ["Kết cấu thép", "Dự toán"],
+    "archive": { "packages": [], "documents": [] }
+  }
+]
