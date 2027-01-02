@@ -11,38 +11,14 @@
   <link rel="stylesheet" href="lucian-tokens.css">
   <link rel="stylesheet" href="lucian-ui.css">
   <style>
-  /* Lucian #417 sidebar (bản admin) */
-  .adm-shell{display:flex;gap:16px;max-width:1300px;margin:0 auto;padding:18px 20px 64px;align-items:flex-start}
-  .u417{position:relative;flex:none}
-  .u417-sb{position:relative;width:228px;padding:12px 10px;border-radius:20px;background:#1d232a;color:#fff;
     box-shadow:0 18px 38px -28px rgba(10,16,24,.6);transition:width .6s cubic-bezier(.3,1.3,.45,1)}
-  .u417.is-rail .u417-sb{width:64px}
-  .u417-hd{display:flex;align-items:center;gap:10px;height:38px;padding-left:6px;margin-bottom:10px}
-  .u417-mk{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:#fff;padding:4px;overflow:hidden}
-  .u417-mk img{width:100%;height:100%;object-fit:contain}
-  .u417-lb{white-space:nowrap;overflow:hidden;transition:opacity .3s var(--ux-ease) .12s,transform .45s var(--ux-ease) .1s}
-  .u417.is-rail .u417-lb{opacity:0;transform:translateX(-8px);transition:opacity .15s,transform .25s}
-  .u417-hd b{font-size:13.5px;font-weight:800}
-  .u417-nav{position:relative;margin:0;padding:0;list-style:none}
-  .u417-pl{position:absolute;left:0;right:0;top:0;height:40px;border-radius:11px;background:#252d36;
     box-shadow:inset 0 0 0 1px #333c46,inset 3px 0 0 #e5640a;transform:translateY(var(--py,0px));
     transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
-  .u417-it{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:41px;cursor:pointer;padding:0 11px;
     border:0;border-radius:11px;background:none;color:#c7ced6;text-align:left;font-size:12.5px;font-weight:650;transition:color .2s}
-  .u417-it[aria-current="page"]{color:#fff}
-  .u417-it svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .u417-it[aria-current="page"] svg{color:#e5640a}
-  .u417-it .u417-lb{flex:1}
-  .u417-bd{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e5640a;color:#fff;
     font-size:10px;font-weight:800;line-height:18px;text-align:center}
-  .u417.is-rail .u417-bd{display:none}
-  .u417-tg{position:absolute;right:-11px;top:22px;z-index:3;display:grid;place-items:center;width:24px;height:24px;
     border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(20,25,30,.14),0 2px 6px -2px rgba(10,16,24,.4);color:#4a545e;
     transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .2s}
-  .u417-tg:hover{color:#e5640a;transform:scale(1.12)}
-  .u417-tg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
     transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
-  .u417.is-rail .u417-tg svg{transform:rotate(180deg)}
   .adm-main{flex:1;min-width:0}
   .adm-page{display:none}
   .adm-page.on{display:block;animation:fade .2s ease-out}
@@ -61,24 +37,70 @@
   .prodChip:hover{border-color:var(--accent);background:var(--accentSoft);color:var(--accent)}
   .prodChip input{position:absolute;opacity:0;pointer-events:none}
   .prodChip.is-on,.prodChip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
-  .u417-it svg{transition:color .2s}
-  /* Đồng bộ hoàn toàn với menu hồ sơ (#417 bên KR Center) */
-  .u417-pl{height:41px;background:#252d36;box-shadow:inset 0 0 0 1px #333c46,inset 3px 0 0 #e5640a}
-  .u417-it{height:41px;padding:0 10px 0 12px;color:#c7ced6;cursor:pointer;background:none;border:0}
-  .u417-it:hover,.u417-it[aria-current="page"]{color:#fff}
-  .u417-it[aria-current="page"] svg{color:#e5640a}  /* FIX: khung admin cùng khổ trang + sidebar tối đúng như hồ sơ */
-  .adm-shell{max-width:1180px!important;margin:0 auto!important;padding:16px 20px 64px!important;gap:16px!important}
-  .u417{flex:0 0 auto!important}
-  .u417-sb{width:224px!important;background:#1d232a!important;color:#fff!important;border:0!important;
     border-radius:20px!important;padding:12px 10px!important;box-shadow:0 18px 38px -28px rgba(10,16,24,.6)!important;
     overflow:hidden!important}
-  .u417.is-rail .u417-sb{width:64px!important}
-  .u417-hd b{color:#fff!important}
-  .u417-it{background:none!important;border:0!important;color:#c7ced6!important}
-  .u417-it:hover,.u417-it[aria-current="page"]{color:#fff!important;background:none!important}
-  .u417-tg{background:#fff!important}
   .adm-main{flex:1!important;min-width:0!important}
-  @media (max-width:900px){.u417-sb{width:100%!important}}</style>
+  @media (max-width:900px){.u417-sb{width:100%!important}}
+/* ==================== LUCIAN #417 SIDEBAR ==================== */
+.side{position:relative;flex:none;width:236px;margin:12px 0 12px 12px;padding:13px 10px 12px;
+  border-radius:20px;background:var(--dark);color:#fff;display:flex;flex-direction:column;
+  box-shadow:0 20px 40px -26px rgba(10,16,24,.55);
+  transition:width .6s cubic-bezier(.3,1.3,.45,1)}
+.is-rail .side{width:68px}
+.u417-hd{display:flex;align-items:center;gap:10px;height:40px;padding-left:6px;margin-bottom:10px}
+.u417-mk{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;
+  background:#fff;padding:4px;box-shadow:0 0 0 1px rgba(255,255,255,.15);overflow:hidden}
+.u417-mk img{width:100%;height:100%;object-fit:contain}
+.u417-lb{white-space:nowrap;overflow:hidden;transition:opacity .3s var(--ux-ease) .12s,transform .45s var(--ux-ease) .1s}
+.is-rail .u417-lb{opacity:0;transform:translateX(-8px);transition:opacity .15s,transform .25s}
+.u417-hd b{display:block;font-size:14px;font-weight:800;letter-spacing:.01em;line-height:1.15}
+.u417-hd small{display:block;font-size:9px;color:#9aa4b2;letter-spacing:.09em;margin-top:3px;font-weight:700}
+
+.u417-nav{position:relative;margin:0;padding:0;list-style:none}
+.u417-pl{position:absolute;left:0;right:0;top:0;height:41px;border-radius:11px;background:var(--dark2);
+  box-shadow:inset 0 0 0 1px #333c46,inset 3px 0 0 var(--accent);
+  transform:translateY(var(--py,0px));transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
+.u417-it{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:41px;
+  padding:0 10px 0 12px;border:0;border-radius:11px;background:none;color:#c7ced6;
+  text-align:left;font-size:12.5px;font-weight:650;transition:color .2s}
+.u417-it:hover{color:#fff}
+.u417-it[aria-current="page"]{color:#fff}
+.u417-it svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ux-spring),color .2s}
+.u417-it[aria-current="page"] svg{color:var(--accent)}
+.u417-it:active svg{transform:scale(.85)}
+.u417-it .u417-lb{flex:1}
+.u417-bd{position:absolute;right:9px;top:11px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;
+  background:var(--accent);color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;
+  box-shadow:0 0 0 2px var(--dark);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.is-rail .u417-bd{right:auto;left:25px;top:4px;min-width:15px;height:15px;padding:0 4px;font-size:9px;line-height:15px}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.u417-tg{position:absolute;right:-11px;top:22px;z-index:3;display:grid;place-items:center;width:24px;height:24px;
+  border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(20,25,30,.14),0 2px 6px -2px rgba(10,16,24,.4);
+  color:#4a545e;transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .2s}
+.u417-tg:hover{color:var(--accent);transform:scale(1.12)}
+.u417-tg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.is-rail .u417-tg svg{transform:rotate(180deg)}
+
+.sideFoot{margin-top:auto;padding:10px 6px 0;border-top:1px solid #2c343d}
+.sideFoot .row{font-size:9.5px;color:#8d98a3;line-height:1.6;white-space:nowrap;overflow:hidden}
+.sideFoot .row strong{color:#dfe5ea;font-weight:650}
+.sideFoot .ver{margin-top:8px;font-size:9px;color:#66707a;font-family:var(--mono);white-space:nowrap}
+.is-rail .sideFoot{display:none}
+
+  /* Layout admin: dùng đúng khối sidebar của hồ sơ */
+  .adm-shell{display:flex;gap:16px;max-width:1180px;margin:0 auto;padding:16px 20px 64px;align-items:flex-start}
+  .adm-main{flex:1;min-width:0}
+  .adm-page{display:none}
+  .adm-page.on{display:block}
+  .adm-shell .side{margin:0}
+  @media (max-width:900px){
+    .adm-shell{flex-direction:column}
+    .adm-shell .side{width:100%!important}
+    .adm-shell .u417-tg{display:none}
+  }
+</style>
   <script src="api-config.js"></script>
   <script src="site-header.js" defer></script>
   <script src="admin.js" defer></script>
@@ -104,7 +126,7 @@
   <div class="adm-shell" id="admin-app" hidden>
     <!-- Lucian UX/UI Prompt #417 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#417 -->
     <div class="u417" id="adm417">
-      <aside class="u417-sb" aria-label="Điều hướng quản trị">
+      <aside class="side" aria-label="Điều hướng quản trị">
         <div class="u417-hd">
           <span class="u417-mk" aria-hidden="true"><img src="assets/kr-khoareal-mark.svg" alt="KR"></span>
           <b class="u417-lb">KR Admin</b>
