@@ -4,3 +4,12 @@ __pycache__/
 
 # Local design review captures
 .taste-skill/look/
+
+# Cloudflare Workers backend local secrets and dependencies
+dist/
+.wrangler/
+backend/node_modules/
+backend/.wrangler/
+backend/.dev.vars
+backend/.env
+backend/.env.*

@@ -1,0 +1,16 @@
+{
+  "name": "kr-account-api",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Backend quản lý tài khoản, mã định danh KR UID và key kích hoạt cho hệ sinh thái KR (Cloudflare Workers + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute kr-ecosystem-db --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute kr-ecosystem-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.100.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kr-ecosystem",
+  "main": "backend/src/index.js",
+  "compatibility_date": "2026-01-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://kr-ecosystem.phamkhoa1804.workers.dev,http://localhost:5500,http://127.0.0.1:5500,http://localhost:8787",
+    "TRIAL_DAYS": "3",
+    "TRIAL_MAX_DEVICES": "1",
+    "TRIAL_PRODUCT_SLUG": "all"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kr-ecosystem-db",
+      "database_id": "14998d3f-e424-4e1a-a2ff-424011d7876c"
+    }
+  ]
+}

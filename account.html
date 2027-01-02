@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f7">
+  <title>Hồ sơ & Quản lý tài khoản — KR Ecosystem</title>
+  <link rel="icon" type="image/svg+xml" href="assets/kr-khoareal-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="lucian-tokens.css">
+  <link rel="stylesheet" href="lucian-ui.css">
+  <script src="api-config.js"></script>
+  <script src="site-header.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="portal-main" id="account-main" hidden>
+    <div class="portal-head">
+      <div>
+        <p class="section-kicker">KR ACCOUNT · QUẢN LÝ TÀI KHOẢN</p>
+        <h1 id="account-page-heading">Thông tin tài khoản</h1>
+        <p>Quản lý hồ sơ cá nhân, key kích hoạt và danh sách plugin thuộc mã định danh của bạn.</p>
+      </div>
+    </div>
+
+    <section class="account-shell-417">
+      <!-- Lucian UX/UI Prompt #417 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#417 -->
+      <div class="ux u417" id="u417-sidebar">
+        <aside class="u417-sb" aria-label="Danh mục tài khoản">
+          <div class="u417-hd">
+            <span class="u417-mk" aria-hidden="true"><svg viewBox="0 0 17 17"><path d="M3.7 10.8a4.8 4.8 0 0 1 9.6 0"/><path d="M2.2 13.8h12.6"/></svg></span>
+            <b class="u417-lb" id="u417-uid-label">KR Account</b>
+          </div>
+          <ul class="u417-nav">
+            <li class="u417-pl" aria-hidden="true"></li>
+            <li>
+              <button class="u417-it" type="button" data-account-panel="profile" aria-current="page">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.2" r="3.1"/><path d="M3.2 15.5c.6-3.1 2.9-4.7 5.8-4.7s5.2 1.6 5.8 4.7"/></svg>
+                <span class="u417-lb">Thông tin tài khoản</span>
+              </button>
+            </li>
+            <li>
+              <button class="u417-it" type="button" data-account-panel="keys">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.2" cy="9" r="3.2"/><path d="M9.4 9h6.2M13.2 9v2.4M15.4 9v1.8"/></svg>
+                <span class="u417-lb">Quản lý Key</span>
+                <span class="u417-bd" id="u417-keys-badge" hidden>0</span>
+              </button>
+            </li>
+            <li>
+              <button class="u417-it" type="button" data-account-panel="plugins">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.8" y="3.3" width="12.4" height="11.4" rx="2.2"/><path d="M7 3.3v11.4M11 3.3v7"/></svg>
+                <span class="u417-lb">Quản lý Plugin</span>
+              </button>
+            </li>
+          </ul>
+          <button class="u417-tg" type="button" aria-expanded="true" aria-label="Thu gọn thanh bên">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>
+          </button>
+        </aside>
+      </div>
+
+      <!-- Nội dung từng tab -->
+      <div>
+        <!-- PANEL 1: Thông tin tài khoản -->
+        <section id="panel-profile">
+          <div class="panel">
+            <h2 class="panel-title">Mã định danh & Sao chép nhanh</h2>
+            <!-- Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 -->
+            <div class="ux u008" id="u008-copy">
+              <div class="u008-tabs" role="tablist" aria-label="Chọn mã cần sao chép">
+                <button class="u008-tab" type="button" role="tab" aria-selected="true" data-copy-kind="uid">KR UID</button>
+                <button class="u008-tab" type="button" role="tab" aria-selected="false" data-copy-kind="key">Key gần nhất</button>
+              </div>
+              <div class="u008-box">
+                <code class="u008-code"><em aria-hidden="true">#</em><span class="u008-cmd" id="u008-value">KR-XXXXXX</span></code>
+                <button class="u008-btn" type="button" aria-label="Sao chép mã">
+                  <svg class="u008-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+                  <svg class="u008-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>
+                </button>
+                <span class="u008-tip" role="status"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lucian UX/UI Prompt #424 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#424 -->
+          <div class="panel" style="padding:12px">
+            <h2 class="panel-title" style="padding:6px 8px 0">Chi tiết hồ sơ (nhấn biểu tượng bút để chỉnh sửa)</h2>
+            <ul class="ux u424-ls" id="u424-profile-rows">
+              <!-- Row 1: Họ và tên -->
+              <li class="u424-it">
+                <div class="u424-row">
+                  <div class="u424-row-copy"><small>Họ và tên</small><b id="val-full-name">—</b></div>
+                  <button class="u424-edit-btn" type="button" aria-expanded="false" aria-label="Sửa họ và tên" title="Chỉnh sửa họ và tên">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.6 2.8a1.9 1.9 0 0 1 2.7 2.7L6.5 14.3 3 15l.7-3.5z"/></svg>
+                  </button>
+                </div>
+                <div class="u424-a" role="region" inert>
+                  <div>
+                    <form class="u424-form-inner form-grid" id="form-edit-name">
+                      <div class="field"><label for="edit-full-name">Họ và tên mới</label><input id="edit-full-name" type="text" required></div>
+                      <div><button class="btn btn-primary btn-sm" type="submit">Lưu họ tên</button></div>
+                      <div class="form-msg" id="msg-edit-name" hidden></div>
+                    </form>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Row 2: Email -->
+              <li class="u424-it">
+                <div class="u424-row">
+                  <div class="u424-row-copy"><small>Email liên kết</small><b id="val-email">—</b></div>
+                  <button class="u424-edit-btn" type="button" aria-expanded="false" aria-label="Đổi địa chỉ email" title="Đổi email liên kết">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.6 2.8a1.9 1.9 0 0 1 2.7 2.7L6.5 14.3 3 15l.7-3.5z"/></svg>
+                  </button>
+                </div>
+                <div class="u424-a" role="region" inert>
+                  <div>
+                    <form class="u424-form-inner form-grid" id="form-edit-email">
+                      <div class="field">
+                        <label for="new-email-input">Địa chỉ Email mới</label>
+                        <div style="display:flex;gap:8px">
+                          <input id="new-email-input" type="email" placeholder="email-moi@example.com" required>
+                          <button class="btn btn-outline btn-sm" type="button" id="btn-send-email-code" style="flex:none">Gửi mã 6 số</button>
+                        </div>
+                      </div>
+                      <div class="field"><label for="new-email-code">Mã xác nhận 6 số gửi về Email mới</label><input id="new-email-code" type="text" inputmode="numeric" maxlength="6" placeholder="Nhập 6 chữ số" required></div>
+                      <div><button class="btn btn-primary btn-sm" type="submit">Xác nhận đổi Email</button></div>
+                      <div class="form-msg" id="msg-edit-email" hidden></div>
+                    </form>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Row 3: Số điện thoại -->
+              <li class="u424-it">
+                <div class="u424-row">
+                  <div class="u424-row-copy"><small>Số điện thoại / Zalo</small><b id="val-phone">Chưa cập nhật</b></div>
+                  <button class="u424-edit-btn" type="button" aria-expanded="false" aria-label="Sửa số điện thoại" title="Chỉnh sửa số điện thoại">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.6 2.8a1.9 1.9 0 0 1 2.7 2.7L6.5 14.3 3 15l.7-3.5z"/></svg>
+                  </button>
+                </div>
+                <div class="u424-a" role="region" inert>
+                  <div>
+                    <form class="u424-form-inner form-grid" id="form-edit-phone">
+                      <div class="field"><label for="edit-phone">Số điện thoại / Zalo</label><input id="edit-phone" type="tel" placeholder="09xx xxx xxx"></div>
+                      <div><button class="btn btn-primary btn-sm" type="submit">Lưu số điện thoại</button></div>
+                      <div class="form-msg" id="msg-edit-phone" hidden></div>
+                    </form>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Row 4: Đổi mật khẩu -->
+              <li class="u424-it">
+                <div class="u424-row">
+                  <div class="u424-row-copy"><small>Mật khẩu</small><b>••••••••••••</b></div>
+                  <button class="u424-edit-btn" type="button" aria-expanded="false" aria-label="Đổi mật khẩu" title="Đổi mật khẩu">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.6 2.8a1.9 1.9 0 0 1 2.7 2.7L6.5 14.3 3 15l.7-3.5z"/></svg>
+                  </button>
+                </div>
+                <div class="u424-a" role="region" inert>
+                  <div>
+                    <form class="u424-form-inner form-grid" id="form-edit-password">
+                      <div class="field"><label for="cur-password">Mật khẩu hiện tại</label><input id="cur-password" type="password" autocomplete="current-password" required></div>
+                      <div class="form-grid-2">
+                        <div class="field"><label for="new-password">Mật khẩu mới (≥ 8 ký tự)</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required></div>
+                        <div class="field"><label for="confirm-new-password">Nhập lại mật khẩu mới</label><input id="confirm-new-password" type="password" minlength="8" autocomplete="new-password" required></div>
+                      </div>
+                      <div><button class="btn btn-primary btn-sm" type="submit">Cập nhật mật khẩu</button></div>
+                      <div class="form-msg" id="msg-edit-password" hidden></div>
+                    </form>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PANEL 2: Quản lý Key -->
+        <section id="panel-keys" hidden>
+          <div class="panel">
+            <h2 class="panel-title">Nhập key kích hoạt mới</h2>
+            <form class="form-grid" id="claim-form">
+              <div class="field">
+                <label for="claim-key-input">Mã key</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input id="claim-key-input" type="text" placeholder="KRAI-XXXX-XXXX-XXXX" style="flex:1 1 220px" required>
+                  <button class="btn btn-primary" type="submit">Gắn key vào tài khoản</button>
+                </div>
+              </div>
+            </form>
+            <div class="form-msg" id="claim-msg" hidden></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Danh sách Key kích hoạt</span>
+              <button class="btn btn-outline btn-sm" type="button" id="btn-refresh-licenses">Làm mới</button>
+            </div>
+            <div class="license-list" id="license-list">
+              <p class="archive-empty">Đang tải danh sách key...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: Quản lý Plugin & Lịch sử tải -->
+        <section id="panel-plugins" hidden>
+          <div class="panel">
+            <h2 class="panel-title">Plugin thuộc hệ sinh thái KR</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Plugin</th><th>Phiên bản</th><th>Giá / Quyền</th><th>Thao tác</th></tr>
+                </thead>
+                <tbody id="account-plugins-body">
+                  <tr><td colspan="4">Đang tải danh sách plugin...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Lịch sử tải xuống của tài khoản</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Plugin</th><th>Ứng dụng</th><th>Phiên bản</th><th>Thời gian</th></tr>
+                </thead>
+                <tbody id="account-downloads-body">
+                  <tr><td colspan="4">Chưa có lượt tải nào được ghi nhận.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html"><img src="assets/kr-khoareal-mark.svg" alt=""><span class="footer-khoareal">KHOAREAL</span><b>KR Ecosystem<i></i></b></a>
+    <p>Hệ thống tài khoản và bản quyền KR Ecosystem.</p>
+    <a class="back-top" href="index.html">Về thư viện <span>↗</span></a>
+    <small>© 2027 KR Ecosystem</small>
+  </footer>
+</body>
+</html>

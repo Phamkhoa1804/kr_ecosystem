@@ -1,42 +1,171 @@
 [
   {
+    "id": "kr-center",
+    "name": "KR Center",
+    "slug": "kr_center",
+    "version": "1.0.7",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": true,
+      "label": "Miễn phí",
+      "note": "Miễn phí — bắt buộc để đăng nhập, quản lý bản quyền và cài đặt plugin KR"
+    },
+    "category": "automation",
+    "categoryLabel": "Quản lý hệ sinh thái",
+    "description": "Trung tâm quản lý Hệ sinh thái KR: đăng nhập tài khoản, mã định danh KR-XXXXXX, key bản quyền gắn với máy, cài đặt & cập nhật toàn bộ plugin KR trực tiếp trong SketchUp.",
+    "status": "Phiên bản v1.0.7",
+    "symbol": "ai",
+    "icon": "./assets/plugins/kr_center.svg",
+    "tone": "orange",
+    "tags": ["Quản lý", "Bản quyền", "KR UID", "v1.0.7"],
+    "releases": [
+      {
+        "version": "1.0.7",
+        "status": "Phiên bản v1.0.7",
+        "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+        "packages": [
+          {
+            "label": "KR Center v1.0.7",
+            "meta": "v1.0.7 · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_center/1.0.7/kr_center_v1.0.7.rbz",
+            "download": "kr_center_v1.0.7.rbz",
+            "primary": true
+          }
+        ],
+        "documents": [],
+        "updates": [
+          "Header bo góc, đồng bộ khung với nội dung bên dưới.",
+          "Kiểm tra giấy phép theo mã máy liên kết (tự liên kết khi còn chỗ).",
+          "Sửa lỗi đăng nhập do hằng số HTTP của SketchUp.",
+          "Nút sao chép mã ngay sau khi tạo key.", "Cập nhật plugin đã cài không cần nhập lại key khi key hết hạn.",
+          "Tự đồng bộ giấy phép mỗi 2 phút khi đang mở."
+        ]
+      }
+    ],
+    "archive": { "packages": [], "documents": [] },
+    "guide": {
+      "title": "Hướng dẫn cài đặt KR Center",
+      "steps": [
+        "Tải kr_center_v1.0.7.rbz và cài qua Extensions → Extension Manager → Install Extension.",
+        "Khởi động lại SketchUp, mở KR Center từ toolbar KR Ecosystem hoặc menu Extensions.",
+        "Đăng nhập tài khoản KR (hoặc tạo tài khoản mới) để nhận mã KR-XXXXXX.",
+        "Vào mục Bản quyền để gắn key, sau đó cài & mở plugin trực tiếp trong KR Center."
+      ],
+      "notes": [
+        "Mọi plugin KR được cài và cập nhật qua KR Center — không tải .rbz trực tiếp trên web.",
+        "Dữ liệu tài khoản/bản quyền đồng bộ với Cloudflare Workers + D1."
+      ]
+    }
+  },
+  {
     "id": "kr-ai-mcp",
     "name": "KR AI MCP",
     "slug": "kr_ai_mcp",
     "version": "1.0.7",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": true,
+      "label": "Miễn phí",
+      "note": "Miễn phí sử dụng cho cộng đồng SketchUp & KR"
+    },
     "category": "automation",
     "categoryLabel": "Tự động hóa",
     "description": "Plugin độc lập kết nối AI (Claude Desktop, ChatGPT Codex, Gemini Antigravity) trực tiếp vào Hệ sinh thái KR và SketchUp qua cầu nối MCP cục bộ.",
     "status": "Bản thử nghiệm v1.0.7",
     "symbol": "ai",
+    "icon": "./assets/plugins/kr_ai_mcp.svg",
     "tone": "orange",
-    "tags": ["AI", "MCP", "v1.0.7", "RBZ"],
-    "archive": {
-      "packages": [
-        {
-          "label": "Tải xuống kr_ai_mcp_v1.0.7.rbz",
-          "meta": "v1.0.7 · 2,62 MB · Gói cài đặt SketchUp (.rbz)",
-          "href": "./downloads/kr_ai_mcp_v1.0.7.rbz",
-          "download": "kr_ai_mcp_v1.0.7.rbz",
-          "primary": true
-        }
-      ],
-      "documents": []
-    },
+    "tags": ["AI", "MCP", "v1.0.7"],
+    "releases": [
+      {
+        "version": "1.0.7",
+        "status": "Bản thử nghiệm",
+        "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+        "packages": [
+          {
+            "label": "KR AI MCP v1.0.7",
+            "meta": "v1.0.7 · 2,62 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_ai_mcp/1.0.7/kr_ai_mcp_v1.0.7.rbz",
+            "download": "kr_ai_mcp_v1.0.7.rbz",
+            "primary": true
+          }
+        ],
+        "documents": [],
+        "updates": [
+          "Bản thử nghiệm đầu tiên phát hành trên KR Ecosystem.",
+          "Cầu nối MCP cục bộ tới Claude Desktop, ChatGPT Codex, Gemini Antigravity."
+        ]
+      }
+    ],
+    "archive": { "packages": [], "documents": [] },
     "guide": {
       "title": "Hướng dẫn cài đặt & sử dụng nhanh",
       "steps": [
-        "Tải tệp kr_ai_mcp_v1.0.7.rbz bằng nút Tải xuống ở trên (không cần giải nén thủ công).",
-        "Mở SketchUp, vào Extensions → Extension Manager (trên bản cũ hơn là Window → Extension Manager).",
-        "Nhấn Install Extension, chọn tệp kr_ai_mcp_v1.0.7.rbz vừa tải và xác nhận cài đặt.",
-        "Khởi động lại SketchUp (nếu cần), sau đó mở bảng KR AI MCP từ thanh công cụ hoặc menu Extensions → KR AI MCP.",
-        "Bật cầu nối MCP cục bộ trong bảng KR AI MCP và kết nối với Claude Desktop, ChatGPT Codex hoặc Gemini Antigravity theo hướng dẫn tích hợp sẵn trong plugin."
+        "Cài KR AI MCP qua KR Center (mục Plugin → Cài đặt).",
+        "Mở SketchUp → Extensions → KR AI MCP để mở bảng điều khiển.",
+        "Bật cầu nối MCP cục bộ và kết nối với ứng dụng AI bạn dùng."
       ],
       "notes": [
-        "Đây là bản nén tạm (v1.0.7) để cài đặt và thử nghiệm nhanh trực tuyến; tương thích SketchUp 2021 – 2026.",
-        "Hỗ trợ làm việc độc lập với SketchUp và đồng bộ trực tiếp với các plugin trong hệ sinh thái KR (KR Architect, KR Layout, KR-Build).",
-        "Nếu máy đã cài phiên bản cũ, hãy gỡ hoặc cài đè rồi khởi động lại SketchUp để nạp phiên bản mới."
+        "Bản miễn phí cho cộng đồng SketchUp & KR.",
+        "Hoạt động độc lập, không cần bản quyền."
+      ]
+    }
+  },
+  {
+    "id": "kr-layout",
+    "name": "KR Layout",
+    "slug": "kr_layout",
+    "version": "2.5.3",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": false,
+      "label": "Bản quyền theo số máy",
+      "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
+      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+    },
+    "category": "architecture",
+    "categoryLabel": "Nội thất & Dàn trang",
+    "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
+    "status": "Phiên bản v2.5.3",
+    "symbol": "architecture",
+    "icon": "./assets/plugins/kr_layout.svg",
+    "tone": "orange",
+    "tags": ["Nội thất", "Dàn trang", "DXF/PDF", "v2.5.3"],
+    "releases": [
+      {
+        "version": "2.5.3",
+        "status": "Phiên bản v2.5.3",
+        "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+        "packages": [
+          {
+            "label": "KR Layout v2.5.3",
+            "meta": "v2.5.3 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_layout/2.5.3/kr_layout_v2.5.3.rbz",
+            "download": "kr_layout_v2.5.3.rbz",
+            "primary": true
+          }
+        ],
+        "documents": [],
+        "updates": [
+          "Hiển thị giấy phép ngay trong Cài đặt (đã kích hoạt / thời gian còn lại).",
+          "Yêu cầu đăng nhập KR Center và key đã liên kết đúng máy.",
+          "Kiểm tra giấy phép định kỳ khi đang sử dụng.",
+          "Tối ưu dung lượng gói cài đặt."
+        ]
+      }
+    ],
+    "archive": { "packages": [], "documents": [] },
+    "guide": {
+      "title": "Hướng dẫn cài đặt & sử dụng nhanh KR Layout",
+      "steps": [
+        "Cài KR Layout qua KR Center (mục Plugin → Cài đặt).",
+        "Mở KR Center → Bản quyền, gắn key KR Layout (hoặc key toàn hệ sinh thái).",
+        "Mở KR Layout từ toolbar; môi trường layout chỉ mở khi giấy phép hợp lệ.",
+        "Dùng bộ công cụ dàn trang, tạo khung nhìn, mặt cắt, thống kê và xuất DXF / PDF / Excel."
+      ],
+      "notes": [
+        "Bản quyền tính theo số máy: 1 máy, 2 máy hoặc 5 máy.",
+        "Tài khoản mới được tặng 3 ngày dùng thử."
       ]
     }
   },
@@ -44,52 +173,182 @@
     "id": "kr-architect",
     "name": "KR Architect",
     "slug": "kr_architect",
+    "version": "2.7.0",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": false,
+      "label": "Bản quyền theo số máy",
+      "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
+      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+    },
     "category": "architecture",
     "categoryLabel": "Kiến trúc",
-    "description": "Bộ công cụ hỗ trợ các tác vụ kiến trúc và triển khai mô hình trong SketchUp.",
-    "status": "Đang phát triển",
+    "description": "Bộ công cụ hỗ trợ các tác vụ kiến trúc và triển khai mô hình trong SketchUp: mặt bằng 2D ↔ 3D, khung nhìn, xuất bản vẽ.",
+    "status": "Phiên bản v2.7.0",
     "symbol": "architecture",
+    "icon": "./assets/plugins/kr_architect.svg",
     "tone": "charcoal",
-    "tags": ["Kiến trúc", "Mô hình 3D"],
-    "archive": { "packages": [], "documents": [] }
+    "tags": ["Kiến trúc", "Mô hình 3D", "v2.7.0"],
+    "releases": [
+      {
+        "version": "2.7.0",
+        "status": "Phiên bản v2.7.0",
+        "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+        "packages": [
+          {
+            "label": "KR Architect v2.7.0",
+            "meta": "v2.7.0 · 3,39 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_architect/2.7.0/kr_architect_v2.7.0.rbz",
+            "download": "kr_architect_v2.7.0.rbz",
+            "primary": true
+          }
+        ],
+        "documents": [],
+        "updates": [
+          "Bản phát hành đầu tiên trên KR Ecosystem.",
+          "Cài đặt và cập nhật trực tiếp qua KR Center.",
+          "Tối ưu dung lượng gói cài đặt."
+        ]
+      }
+    ],
+    "archive": { "packages": [], "documents": [] },
+    "guide": {
+      "title": "Hướng dẫn cài đặt KR Architect",
+      "steps": [
+        "Cài KR Architect qua KR Center (mục Plugin → Cài đặt).",
+        "Gắn key KR Architect trong KR Center → Bản quyền.",
+        "Mở KR Architect từ menu Extensions trong SketchUp."
+      ],
+      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+    }
   },
   {
     "id": "kr-build",
     "name": "KR Build",
     "slug": "kr_build",
+    "version": "1.5.0",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": false,
+      "label": "Bản quyền theo số máy",
+      "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
+      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+    },
     "category": "building",
     "categoryLabel": "Xây dựng",
-    "description": "Công cụ hỗ trợ quy trình triển khai và xử lý các hạng mục xây dựng từ mô hình SketchUp.",
-    "status": "Đang phát triển",
+    "description": "Công cụ hỗ trợ triển khai và xử lý các hạng mục xây dựng từ mô hình SketchUp: kết cấu, điện, nước, PCCC, thống kê khối lượng.",
+    "status": "Phiên bản v1.5.0",
     "symbol": "build",
+    "icon": "./assets/plugins/kr_build.png",
     "tone": "sand",
-    "tags": ["Triển khai", "Xây dựng"],
-    "archive": { "packages": [], "documents": [] }
+    "tags": ["Triển khai", "Xây dựng", "v1.5.0"],
+    "releases": [
+      {
+        "version": "1.5.0",
+        "status": "Phiên bản v1.5.0",
+        "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+        "packages": [
+          {
+            "label": "KR Build v1.5.0",
+            "meta": "v1.5.0 · 13,65 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_build/1.5.0/kr_build_v1.5.0.rbz",
+            "download": "kr_build_v1.5.0.rbz",
+            "primary": true
+          }
+        ],
+        "documents": [],
+        "updates": [
+          "Bản phát hành đầu tiên trên KR Ecosystem.",
+          "Thư viện mô hình điện / nước / PCCC kèm theo.",
+          "Cài đặt và cập nhật trực tiếp qua KR Center."
+        ]
+      }
+    ],
+    "archive": { "packages": [], "documents": [] },
+    "guide": {
+      "title": "Hướng dẫn cài đặt KR Build",
+      "steps": [
+        "Cài KR Build qua KR Center (mục Plugin → Cài đặt).",
+        "Gắn key KR Build trong KR Center → Bản quyền.",
+        "Mở KR Build từ menu Extensions trong SketchUp."
+      ],
+      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+    }
   },
   {
     "id": "kr-smartroof",
     "name": "KR SmartRoof",
     "slug": "kr_smartroof",
+    "version": "0.0.0",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": false,
+      "label": "Bản quyền theo số máy",
+      "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
+      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+    },
     "category": "roofing",
     "categoryLabel": "Mái",
     "description": "Bộ công cụ dành cho quy trình thiết kế và triển khai mái trong SketchUp.",
     "status": "Đang phát triển",
     "symbol": "roof",
+    "icon": "./assets/plugins/kr_smartroof.svg",
     "tone": "green",
     "tags": ["Mái", "Kiến trúc"],
+    "releases": [],
     "archive": { "packages": [], "documents": [] }
   },
   {
     "id": "kr-steel-estimator",
     "name": "KR Steel Estimator",
     "slug": "kr_steel_estimator",
+    "version": "2.1.0",
+    "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+    "pricing": {
+      "isFree": false,
+      "label": "Bản quyền theo số máy",
+      "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
+      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+    },
     "category": "structure",
     "categoryLabel": "Kết cấu",
     "description": "Công cụ phục vụ quy trình làm việc với hạng mục kết cấu thép và dự toán trong SketchUp.",
-    "status": "Đang phát triển",
+    "status": "Phiên bản v2.1.0",
     "symbol": "steel",
+    "icon": "./assets/plugins/kr_steel_estimator.svg",
     "tone": "blue",
-    "tags": ["Kết cấu thép", "Dự toán"],
-    "archive": { "packages": [], "documents": [] }
+    "tags": ["Kết cấu thép", "Dự toán", "v2.1.0"],
+    "releases": [
+      {
+        "version": "2.1.0",
+        "status": "Phiên bản v2.1.0",
+        "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
+        "packages": [
+          {
+            "label": "KR Steel Estimator v2.1.0",
+            "meta": "v2.1.0 · 0,16 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_steel_estimator/2.1.0/kr_steel_estimator_v2.1.0.rbz",
+            "download": "kr_steel_estimator_v2.1.0.rbz",
+            "primary": true
+          }
+        ],
+        "documents": [],
+        "updates": [
+          "Bản phát hành đầu tiên trên KR Ecosystem.",
+          "Thống kê thép và dự toán khối lượng.",
+          "Cài đặt và cập nhật trực tiếp qua KR Center."
+        ]
+      }
+    ],
+    "archive": { "packages": [], "documents": [] },
+    "guide": {
+      "title": "Hướng dẫn cài đặt KR Steel Estimator",
+      "steps": [
+        "Cài KR Steel Estimator qua KR Center (mục Plugin → Cài đặt).",
+        "Gắn key trong KR Center → Bản quyền.",
+        "Mở từ menu Extensions → KR Steel (Thống kê thép)."
+      ],
+      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+    }
   }
 ]

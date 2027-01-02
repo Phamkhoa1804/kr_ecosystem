@@ -1,0 +1,11 @@
+{
+  "name": "kr-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node backend/build-dist.mjs",
+    "dev": "npm run build && npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy",
+    "db:init:remote": "npx wrangler d1 execute kr-ecosystem-db --remote --file=./backend/schema.sql"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "applications": [
+    {
+      "id": "sketchup",
+      "name": "SketchUp",
+      "shortName": "SketchUp",
+      "available": true,
+      "description": "Các plugin KR cho kiến trúc, mái, xây dựng, kết cấu và tự động hóa trong SketchUp.",
+      "catalog": "./data/plugins.json",
+      "assetRoot": "./files/sketchup"
+    },
+    {
+      "id": "inventor",
+      "name": "Autodesk Inventor",
+      "shortName": "Inventor",
+      "available": false,
+      "description": "Không gian thư viện Inventor đã có trong cấu trúc; plugin sẽ xuất hiện khi được thêm vào danh mục."
+    },
+    {
+      "id": "autocad",
+      "name": "AutoCAD",
+      "shortName": "AutoCAD",
+      "available": false,
+      "description": "Không gian thư viện AutoCAD đã có trong cấu trúc; plugin sẽ xuất hiện khi được thêm vào danh mục."
+    }
+  ]
+}
