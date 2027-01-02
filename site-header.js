@@ -39,9 +39,10 @@
     }
   }
 
-  // Lucian #219 circular-reveal dark mode transition radiating from the sun/moon button
+  // Lucian #219: Tối -> Sáng tỏa ra từ tâm nút; Sáng -> Tối thu lại vào tâm nút
   function toggleThemeWithReveal(btn) {
-    const next = isDarkTheme() ? 'light' : 'dark';
+    const goingDark = !isDarkTheme();
+    const next = goingDark ? 'dark' : 'light';
     localStorage.setItem(THEME_KEY, next);
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || typeof document.startViewTransition !== 'function' || !btn) {
@@ -55,24 +56,32 @@
       Math.max(cx, window.innerWidth - cx),
       Math.max(cy, window.innerHeight - cy)
     );
+    document.documentElement.classList.toggle('is-vt-shrink', goingDark);
     const vt = document.startViewTransition(() => {
       applyTheme(next);
     });
+    const clipFrames = goingDark
+      ? [
+          `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
+          `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
+        ]
+      : [
+          `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
+          `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
+        ];
     vt.ready.then(() => {
       document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
-            `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
-          ]
-        },
+        { clipPath: clipFrames },
         {
           duration: 700,
           easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
-          pseudoElement: '::view-transition-new(root)'
+          pseudoElement: goingDark ? '::view-transition-old(root)' : '::view-transition-new(root)'
         }
       );
     }).catch(() => {});
+    vt.finished.finally(() => {
+      document.documentElement.classList.remove('is-vt-shrink');
+    });
   }
   applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
