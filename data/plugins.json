@@ -3,7 +3,7 @@
     "id": "kr-center",
     "name": "KR Center",
     "slug": "kr_center",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": true,
@@ -13,22 +13,22 @@
     "category": "automation",
     "categoryLabel": "Quản lý hệ sinh thái",
     "description": "Trung tâm quản lý Hệ sinh thái KR: đăng nhập tài khoản, mã định danh KR-XXXXXX, key bản quyền gắn với máy, cài đặt & cập nhật toàn bộ plugin KR trực tiếp trong SketchUp.",
-    "status": "Phiên bản v1.0.8",
+    "status": "Phiên bản v1.0.9",
     "symbol": "ai",
     "icon": "./assets/plugins/kr_center.svg",
     "tone": "orange",
-    "tags": ["Quản lý", "Bản quyền", "KR UID", "v1.0.8"],
+    "tags": ["Quản lý", "Bản quyền", "KR UID", "v1.0.9"],
     "releases": [
       {
-        "version": "1.0.8",
-        "status": "Phiên bản v1.0.8",
+        "version": "1.0.9",
+        "status": "Phiên bản v1.0.9",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Center v1.0.8",
-            "meta": "v1.0.8 · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_center/1.0.8/kr_center_v1.0.8.rbz",
-            "download": "kr_center_v1.0.8.rbz",
+            "label": "KR Center v1.0.9",
+            "meta": "v1.0.9 · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_center/1.0.9/kr_center_v1.0.9.rbz",
+            "download": "kr_center_v1.0.9.rbz",
             "primary": true
           }
         ],
@@ -46,7 +46,7 @@
     "guide": {
       "title": "Hướng dẫn cài đặt KR Center",
       "steps": [
-        "Tải kr_center_v1.0.8.rbz và cài qua Extensions → Extension Manager → Install Extension.",
+        "Tải kr_center_v1.0.9.rbz và cài qua Extensions → Extension Manager → Install Extension.",
         "Khởi động lại SketchUp, mở KR Center từ toolbar KR Ecosystem hoặc menu Extensions.",
         "Đăng nhập tài khoản KR (hoặc tạo tài khoản mới) để nhận mã KR-XXXXXX.",
         "Vào mục Bản quyền để gắn key, sau đó cài & mở plugin trực tiếp trong KR Center."
@@ -115,7 +115,7 @@
     "id": "kr-layout",
     "name": "KR Layout",
     "slug": "kr_layout",
-    "version": "2.5.5",
+    "version": "2.5.6",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
@@ -126,22 +126,22 @@
     "category": "architecture",
     "categoryLabel": "Nội thất & Dàn trang",
     "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
-    "status": "Phiên bản v2.5.5",
+    "status": "Phiên bản v2.5.6",
     "symbol": "architecture",
     "icon": "./assets/plugins/kr_layout.svg",
     "tone": "orange",
-    "tags": ["Nội thất", "Dàn trang", "DXF/PDF", "v2.5.5"],
+    "tags": ["Nội thất", "Dàn trang", "DXF/PDF", "v2.5.6"],
     "releases": [
       {
-        "version": "2.5.5",
-        "status": "Phiên bản v2.5.5",
+        "version": "2.5.6",
+        "status": "Phiên bản v2.5.6",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Layout v2.5.5",
-            "meta": "v2.5.5 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_layout/2.5.5/kr_layout_v2.5.5.rbz",
-            "download": "kr_layout_v2.5.5.rbz",
+            "label": "KR Layout v2.5.6",
+            "meta": "v2.5.6 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_layout/2.5.6/kr_layout_v2.5.6.rbz",
+            "download": "kr_layout_v2.5.6.rbz",
             "primary": true
           }
         ],
