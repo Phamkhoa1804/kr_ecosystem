@@ -56,7 +56,9 @@
       Math.max(cx, window.innerWidth - cx),
       Math.max(cy, window.innerHeight - cy)
     );
-    document.documentElement.classList.toggle('is-vt-shrink', goingDark);
+    const rootEl = document.documentElement;
+    rootEl.style.setProperty('--vt-old-z', goingDark ? '9999' : '1');
+    rootEl.style.setProperty('--vt-new-z', goingDark ? '1' : '9999');
     const vt = document.startViewTransition(() => {
       applyTheme(next);
     });
@@ -70,7 +72,7 @@
           `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
         ];
     vt.ready.then(() => {
-      document.documentElement.animate(
+      rootEl.animate(
         { clipPath: clipFrames },
         {
           duration: 700,
@@ -81,7 +83,8 @@
       );
     }).catch(() => {});
     vt.finished.finally(() => {
-      document.documentElement.classList.remove('is-vt-shrink');
+      rootEl.style.removeProperty('--vt-old-z');
+      rootEl.style.removeProperty('--vt-new-z');
     });
   }
   applyTheme(localStorage.getItem(THEME_KEY) || 'light');
@@ -223,7 +226,7 @@
     const nextI = () => idx++;
     menu.innerHTML = `
       <div class="u408-hd" style="--i:${nextI()}"><div class="u408-hd-top"><b>${escapeHtml(user.full_name || user.kr_uid)}</b>${themeBtnMarkup()}</div><span>${escapeHtml(user.kr_uid)} · ${escapeHtml(user.email)}</span></div>
-      <a class="u408-it" href="account.html" role="menuitem" tabindex="-1" style="--i:${nextI()}"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg><span>Hồ sơ & Key</span></a>
+      <a class="u408-it" href="account.html" role="menuitem" tabindex="-1" style="--i:${nextI()}"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg><span>Hồ sơ</span></a>
       ${isAdmin ? `<a class="u408-it" href="admin.html" role="menuitem" tabindex="-1" style="--i:${nextI()}"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2"/></svg><span>Quản trị Admin</span></a>` : ''}
       <div class="u408-hr" role="separator" style="--i:${nextI()}"></div>
       <button type="button" class="u408-it is-out" id="kr-u408-logout" role="menuitem" tabindex="-1" style="--i:${nextI()}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"/><path d="M11.5 12.5 15 9l-3.5-3.5M15 9H7.5"/></svg><span>Đăng xuất</span></button>
