@@ -39,23 +39,12 @@
     }
   }
 
-  // Lucian #219: Tối -> Sáng tỏa ra từ tâm nút; Sáng -> Tối thu lại vào tâm nút
+  // Lucian #219: cả 2 chiều Sáng <-> Tối đều tỏa tròn mượt từ tâm nút bấm
   let themeTransitioning = false;
-
-  function setVtOrder(oldZ, newZ) {
-    let st = document.querySelector('#kr-vt-order');
-    if (!st) {
-      st = document.createElement('style');
-      st.id = 'kr-vt-order';
-      document.head.appendChild(st);
-    }
-    st.textContent = `::view-transition-old(root){z-index:${oldZ};animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:${newZ};animation:none;mix-blend-mode:normal}`;
-  }
 
   function toggleThemeWithReveal(btn) {
     if (themeTransitioning) return;
-    const goingDark = !isDarkTheme();
-    const next = goingDark ? 'dark' : 'light';
+    const next = isDarkTheme() ? 'light' : 'dark';
     localStorage.setItem(THEME_KEY, next);
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || typeof document.startViewTransition !== 'function' || !btn) {
@@ -70,27 +59,22 @@
       Math.max(cx, window.innerWidth - cx),
       Math.max(cy, window.innerHeight - cy)
     );
-    setVtOrder(goingDark ? 9999 : 1, goingDark ? 1 : 9999);
     const vt = document.startViewTransition(() => {
       applyTheme(next);
     });
-    const clipFrames = goingDark
-      ? [
-          `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
-          `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
-        ]
-      : [
-          `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
-          `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
-        ];
     vt.ready.then(() => {
       document.documentElement.animate(
-        { clipPath: clipFrames },
+        {
+          clipPath: [
+            `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
+            `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
+          ]
+        },
         {
           duration: 700,
           easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
           fill: 'both',
-          pseudoElement: goingDark ? '::view-transition-old(root)' : '::view-transition-new(root)'
+          pseudoElement: '::view-transition-new(root)'
         }
       );
     }).catch(() => {});
