@@ -60,9 +60,9 @@ function activeRow(l) {
         <button class="btn btn-outline btn-sm" type="button" data-extend-id="${escapeHtml(l.id)}">+30 ngày</button>
         ${l.expires_at ? `<button class="btn btn-outline btn-sm" type="button" data-lifetime-id="${escapeHtml(l.id)}">→ Không thời hạn</button>` : ''}
         ${revoked
-          ? `<button class="btn btn-outline btn-sm" type="button" data-status-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}" data-new-status="active">Mở khoá</button>`
+          ? `<button class="btn btn-outline btn-sm" type="button" data-status-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}" data-new-status="active">Mở khoá</button>
+             <button class="btn btn-outline btn-sm" type="button" data-archive-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}">Xoá</button>`
           : `<button class="btn btn-danger btn-sm" type="button" data-status-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}" data-new-status="revoked">Thu hồi</button>`}
-        <button class="btn btn-outline btn-sm" type="button" data-archive-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}">Xoá</button>
       </td>
     </tr>`;
 }
