@@ -40,6 +40,8 @@
   }
 
   // Lucian #219: Tối -> Sáng tỏa ra từ tâm nút; Sáng -> Tối thu lại vào tâm nút
+  let themeTransitioning = false;
+
   function setVtOrder(oldZ, newZ) {
     let st = document.querySelector('#kr-vt-order');
     if (!st) {
@@ -51,6 +53,7 @@
   }
 
   function toggleThemeWithReveal(btn) {
+    if (themeTransitioning) return;
     const goingDark = !isDarkTheme();
     const next = goingDark ? 'dark' : 'light';
     localStorage.setItem(THEME_KEY, next);
@@ -59,6 +62,7 @@
       applyTheme(next);
       return;
     }
+    themeTransitioning = true;
     const r = btn.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
@@ -90,6 +94,9 @@
         }
       );
     }).catch(() => {});
+    vt.finished.finally(() => {
+      themeTransitioning = false;
+    });
   }
   applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
