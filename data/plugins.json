@@ -3,7 +3,7 @@
     "id": "kr-center",
     "name": "KR Center",
     "slug": "kr_center",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": true,
@@ -13,7 +13,7 @@
     "category": "automation",
     "categoryLabel": "Quản lý hệ sinh thái",
     "description": "Trung tâm quản lý Hệ sinh thái KR: đăng nhập tài khoản, mã định danh KR-XXXXXX, key bản quyền gắn với máy, cài đặt & cập nhật toàn bộ plugin KR trực tiếp trong SketchUp.",
-    "status": "Phiên bản v1.0.11",
+    "status": "Phiên bản v1.0.12",
     "symbol": "ai",
     "icon": "./assets/plugins/kr_center.svg",
     "tone": "orange",
@@ -21,30 +21,26 @@
       "Quản lý",
       "Bản quyền",
       "KR UID",
-      "v1.0.11"
+      "v1.0.12"
     ],
     "releases": [
       {
-        "version": "1.0.11",
-        "status": "Phiên bản v1.0.11",
+        "version": "1.0.12",
+        "status": "Phiên bản v1.0.12",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Center v1.0.11",
-            "meta": "v1.0.11 · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_center/1.0.11/kr_center_v1.0.11.rbz",
-            "download": "kr_center_v1.0.11.rbz",
+            "label": "KR Center v1.0.12",
+            "meta": "v1.0.12 · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_center/1.0.12/kr_center_v1.0.12.rbz",
+            "download": "kr_center_v1.0.12.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Header bo góc, đồng bộ khung với nội dung bên dưới.",
-          "Kiểm tra giấy phép theo mã máy liên kết (tự liên kết khi còn chỗ).",
-          "Sửa lỗi đăng nhập do hằng số HTTP của SketchUp.",
-          "Nút sao chép mã ngay sau khi tạo key.",
-          "Cập nhật plugin đã cài không cần nhập lại key khi key hết hạn.",
-          "Tự đồng bộ giấy phép mỗi 2 phút khi đang mở."
+          "Sửa lỗi chọn key trong danh sách Bản quyền hiển thị lệch chi tiết giữa key hiệu lực và key đã thu hồi/hết hạn.",
+          "Đồng bộ trạng thái Đã thu hồi / Đã lưu trữ / Đã hết hạn ở mục Còn lại và tách nhóm key lưu trữ xuống bảng dưới."
         ]
       }
     ],
