@@ -62,7 +62,11 @@
   .prodChip input{position:absolute;opacity:0;pointer-events:none}
   .prodChip.is-on,.prodChip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
   .u417-it svg{transition:color .2s}
-</style>
+  /* Đồng bộ hoàn toàn với menu hồ sơ (#417 bên KR Center) */
+  .u417-pl{height:41px;background:#252d36;box-shadow:inset 0 0 0 1px #333c46,inset 3px 0 0 #e5640a}
+  .u417-it{height:41px;padding:0 10px 0 12px;color:#c7ced6;cursor:pointer;background:none;border:0}
+  .u417-it:hover,.u417-it[aria-current="page"]{color:#fff}
+  .u417-it[aria-current="page"] svg{color:#e5640a}</style>
   <script src="api-config.js"></script>
   <script src="site-header.js" defer></script>
   <script src="admin.js" defer></script>
