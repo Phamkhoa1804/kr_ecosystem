@@ -3,7 +3,7 @@
     "id": "kr-center",
     "name": "KR Center",
     "slug": "kr_center",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": true,
@@ -13,7 +13,7 @@
     "category": "automation",
     "categoryLabel": "Quản lý hệ sinh thái",
     "description": "Trung tâm quản lý Hệ sinh thái KR: đăng nhập tài khoản, mã định danh KR-XXXXXX, key bản quyền gắn với máy, cài đặt & cập nhật toàn bộ plugin KR trực tiếp trong SketchUp.",
-    "status": "Phiên bản v1.0.12",
+    "status": "Phiên bản v1.0.13",
     "symbol": "ai",
     "icon": "./assets/plugins/kr_center.svg",
     "tone": "orange",
@@ -21,26 +21,26 @@
       "Quản lý",
       "Bản quyền",
       "KR UID",
-      "v1.0.12"
+      "v1.0.13"
     ],
     "releases": [
       {
-        "version": "1.0.12",
-        "status": "Phiên bản v1.0.12",
+        "version": "1.0.13",
+        "status": "Phiên bản v1.0.13",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Center v1.0.12",
-            "meta": "v1.0.12 · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_center/1.0.12/kr_center_v1.0.12.rbz",
-            "download": "kr_center_v1.0.12.rbz",
+            "label": "KR Center v1.0.13",
+            "meta": "v1.0.13 · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_center/1.0.13/kr_center_v1.0.13.rbz",
+            "download": "kr_center_v1.0.13.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Sửa lỗi chọn key trong danh sách Bản quyền hiển thị lệch chi tiết giữa key hiệu lực và key đã thu hồi/hết hạn.",
-          "Đồng bộ trạng thái Đã thu hồi / Đã lưu trữ / Đã hết hạn ở mục Còn lại và tách nhóm key lưu trữ xuống bảng dưới."
+          "Hỗ trợ mở nhanh KR SmartRoof trực tiếp từ KR Center.",
+          "Đồng bộ chọn key & trạng thái Đã thu hồi / Đã lưu trữ / Đã hết hạn với trang quản trị web."
         ]
       }
     ],
@@ -51,7 +51,7 @@
     "guide": {
       "title": "Hướng dẫn cài đặt KR Center",
       "steps": [
-        "Tải kr_center_v1.0.11.rbz và cài qua Extensions → Extension Manager → Install Extension.",
+        "Tải kr_center_v1.0.13.rbz và cài qua Extensions → Extension Manager → Install Extension.",
         "Khởi động lại SketchUp, mở KR Center từ toolbar KR Ecosystem hoặc menu Extensions.",
         "Đăng nhập tài khoản KR (hoặc tạo tài khoản mới) để nhận mã KR-XXXXXX.",
         "Vào mục Bản quyền để gắn key, sau đó cài & mở plugin trực tiếp trong KR Center."
