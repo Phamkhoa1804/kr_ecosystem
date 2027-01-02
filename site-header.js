@@ -75,6 +75,7 @@
         {
           duration: 700,
           easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+          fill: 'both',
           pseudoElement: goingDark ? '::view-transition-old(root)' : '::view-transition-new(root)'
         }
       );
