@@ -327,7 +327,7 @@
     "id": "kr-smartroof",
     "name": "KR SmartRoof",
     "slug": "kr_smartroof",
-    "version": "3.0.43",
+    "version": "3.0.44",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
@@ -342,32 +342,32 @@
     "category": "roofing",
     "categoryLabel": "Mái",
     "description": "Bộ công cụ dành cho quy trình thiết kế và triển khai mái trong SketchUp.",
-    "status": "Phiên bản v3.0.43",
+    "status": "Phiên bản v3.0.44",
     "symbol": "roof",
     "icon": "./assets/plugins/kr_smartroof.svg",
     "tone": "green",
     "tags": [
       "Mái",
       "Kiến trúc",
-      "v3.0.43"
+      "v3.0.44"
     ],
     "releases": [
       {
-        "version": "3.0.43",
-        "status": "Phiên bản v3.0.43",
+        "version": "3.0.44",
+        "status": "Phiên bản v3.0.44",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR SmartRoof v3.0.43",
-            "meta": "v3.0.43 · 21,28 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_smartroof/3.0.43/kr_smartroof_v3.0.43.rbz",
-            "download": "kr_smartroof_v3.0.43.rbz",
+            "label": "KR SmartRoof v3.0.44",
+            "meta": "v3.0.44 · 21,28 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_smartroof/3.0.44/kr_smartroof_v3.0.44.rbz",
+            "download": "kr_smartroof_v3.0.44.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Loại bỏ hoàn toàn lời gọi Sketchup.read_default để không bao giờ xuất hiện bảng Extension Errors Report khi khởi động SketchUp."
+          "Sửa lỗi cắt ngói/tôn biên bị xoá sạch (0 viên ngói): explode đệ quy các Component/Group lồng bên trong mẫu thư viện trước khi cắt theo biên mái."
         ]
       }
     ],
