@@ -30,12 +30,49 @@
   function applyTheme(theme) {
     const dark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0c0e11' : '#f3f5f7');
     const btn = document.querySelector('#kr-u219-theme');
     if (btn) {
       btn.setAttribute('aria-pressed', String(dark));
       btn.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
-      btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
     }
+  }
+
+  // Lucian #219 circular-reveal dark mode transition radiating from the sun/moon button
+  function toggleThemeWithReveal(btn) {
+    const next = isDarkTheme() ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof document.startViewTransition !== 'function' || !btn) {
+      applyTheme(next);
+      return;
+    }
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
+    const vt = document.startViewTransition(() => {
+      applyTheme(next);
+    });
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
+            `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
+          ]
+        },
+        {
+          duration: 700,
+          easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    }).catch(() => {});
   }
   applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
@@ -152,7 +189,7 @@
 
   function themeBtnMarkup() {
     const dark = isDarkTheme();
-    return `<button type="button" class="u408-theme-btn" id="kr-u219-theme" aria-pressed="${dark}" aria-label="${dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}" title="Đổi giao diện Sáng / Tối">${dark ? SUN_SVG : MOON_SVG}</button>`;
+    return `<button type="button" class="u408-theme-btn u219-tg" id="kr-u219-theme" aria-pressed="${dark}" aria-label="${dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}" title="Đổi giao diện Sáng / Tối">${SUN_SVG}${MOON_SVG}</button>`;
   }
 
   function renderGuest() {
@@ -184,10 +221,9 @@
   }
 
   menu.addEventListener('click', (e) => {
-    if (e.target.closest('#kr-u219-theme')) {
-      const next = isDarkTheme() ? 'light' : 'dark';
-      localStorage.setItem(THEME_KEY, next);
-      applyTheme(next);
+    const themeBtn = e.target.closest('#kr-u219-theme');
+    if (themeBtn) {
+      toggleThemeWithReveal(themeBtn);
       return;
     }
     const logoutBtn = e.target.closest('#kr-u408-logout');

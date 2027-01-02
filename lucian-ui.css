@@ -339,9 +339,22 @@ html{scroll-padding-top:80px}
 :root[data-theme="dark"] .topbar.is-sticky{background:rgba(13,16,20,.84);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-nav.is-sticky-mobile:not([hidden]){position:fixed;top:66px;right:12px;left:12px;z-index:99}
 .u408-hd-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.u408-theme-btn{width:28px;height:28px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line-2);color:var(--ux-ink);cursor:pointer;transition:transform .45s var(--ux-spring),background .2s,color .2s}
-.u408-theme-btn:hover{color:var(--ux-accent);transform:rotate(15deg) scale(1.06)}
-.u408-theme-btn svg{width:15px;height:15px}
+/* --- Lucian UX/UI Prompt #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#219 --- */
+.u408-theme-btn.u219-tg{width:32px;height:32px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line-2);color:var(--ux-ink);cursor:pointer;transition:background .2s,color .2s}
+.u408-theme-btn.u219-tg:hover{color:var(--ux-accent)}
+.u408-theme-btn.u219-tg:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u408-theme-btn.u219-tg svg{grid-area:1/1;width:16px;height:16px;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .35s ease}
+.u408-theme-btn.u219-tg .u219-sun{opacity:1;transform:rotate(0deg)}
+.u408-theme-btn.u219-tg .u219-moon{opacity:0;transform:rotate(90deg)}
+:root[data-theme="dark"] .u408-theme-btn.u219-tg .u219-sun{opacity:0;transform:rotate(-90deg)}
+:root[data-theme="dark"] .u408-theme-btn.u219-tg .u219-moon{opacity:1;transform:rotate(0deg)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:9999}
+@media (prefers-reduced-motion: reduce){
+  .u408-theme-btn.u219-tg svg{transition:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
 
 /* Betagon-style header links: no static active border, subtle highlight on hover only */
 .betagon-nav .nav-link{height:34px;padding:0 12px;border-radius:8px;border:1px solid transparent;transition:color .18s,border-color .18s,background .18s}
