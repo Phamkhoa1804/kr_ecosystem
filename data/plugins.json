@@ -327,7 +327,7 @@
     "id": "kr-smartroof",
     "name": "KR SmartRoof",
     "slug": "kr_smartroof",
-    "version": "3.0.42",
+    "version": "3.0.43",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
@@ -342,32 +342,32 @@
     "category": "roofing",
     "categoryLabel": "Mái",
     "description": "Bộ công cụ dành cho quy trình thiết kế và triển khai mái trong SketchUp.",
-    "status": "Phiên bản v3.0.42",
+    "status": "Phiên bản v3.0.43",
     "symbol": "roof",
     "icon": "./assets/plugins/kr_smartroof.svg",
     "tone": "green",
     "tags": [
       "Mái",
       "Kiến trúc",
-      "v3.0.42"
+      "v3.0.43"
     ],
     "releases": [
       {
-        "version": "3.0.42",
-        "status": "Phiên bản v3.0.42",
+        "version": "3.0.43",
+        "status": "Phiên bản v3.0.43",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR SmartRoof v3.0.42",
-            "meta": "v3.0.42 · 21,28 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_smartroof/3.0.42/kr_smartroof_v3.0.42.rbz",
-            "download": "kr_smartroof_v3.0.42.rbz",
+            "label": "KR SmartRoof v3.0.43",
+            "meta": "v3.0.43 · 21,28 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_smartroof/3.0.43/kr_smartroof_v3.0.43.rbz",
+            "download": "kr_smartroof_v3.0.43.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Sửa triệt để lỗi SyntaxError khi khởi động SketchUp do Sketchup.read_default (chuyển sang lưu cấu hình bằng file JSON chuẩn tại AppData/Khoareal/SmartRoof/settings.json và bắt cả ScriptError)."
+          "Loại bỏ hoàn toàn lời gọi Sketchup.read_default để không bao giờ xuất hiện bảng Extension Errors Report khi khởi động SketchUp."
         ]
       }
     ],
