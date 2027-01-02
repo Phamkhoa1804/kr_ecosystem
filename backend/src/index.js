@@ -768,7 +768,6 @@ export default {
            FROM licenses l
            LEFT JOIN products p ON p.slug = l.product_slug
            WHERE l.user_id = ?
-             AND l.deleted_at IS NULL
            ORDER BY l.created_at DESC`
         )
           .bind(auth.user.id)

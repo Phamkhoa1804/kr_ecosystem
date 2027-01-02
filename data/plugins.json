@@ -3,7 +3,7 @@
     "id": "kr-center",
     "name": "KR Center",
     "slug": "kr_center",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": true,
@@ -13,22 +13,22 @@
     "category": "automation",
     "categoryLabel": "Quản lý hệ sinh thái",
     "description": "Trung tâm quản lý Hệ sinh thái KR: đăng nhập tài khoản, mã định danh KR-XXXXXX, key bản quyền gắn với máy, cài đặt & cập nhật toàn bộ plugin KR trực tiếp trong SketchUp.",
-    "status": "Phiên bản v1.0.10",
+    "status": "Phiên bản v1.0.11",
     "symbol": "ai",
     "icon": "./assets/plugins/kr_center.svg",
     "tone": "orange",
-    "tags": ["Quản lý", "Bản quyền", "KR UID", "v1.0.10"],
+    "tags": ["Quản lý", "Bản quyền", "KR UID", "v1.0.11"],
     "releases": [
       {
-        "version": "1.0.10",
-        "status": "Phiên bản v1.0.10",
+        "version": "1.0.11",
+        "status": "Phiên bản v1.0.11",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Center v1.0.10",
-            "meta": "v1.0.10 · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_center/1.0.10/kr_center_v1.0.10.rbz",
-            "download": "kr_center_v1.0.10.rbz",
+            "label": "KR Center v1.0.11",
+            "meta": "v1.0.11 · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_center/1.0.11/kr_center_v1.0.11.rbz",
+            "download": "kr_center_v1.0.11.rbz",
             "primary": true
           }
         ],
@@ -46,7 +46,7 @@
     "guide": {
       "title": "Hướng dẫn cài đặt KR Center",
       "steps": [
-        "Tải kr_center_v1.0.10.rbz và cài qua Extensions → Extension Manager → Install Extension.",
+        "Tải kr_center_v1.0.11.rbz và cài qua Extensions → Extension Manager → Install Extension.",
         "Khởi động lại SketchUp, mở KR Center từ toolbar KR Ecosystem hoặc menu Extensions.",
         "Đăng nhập tài khoản KR (hoặc tạo tài khoản mới) để nhận mã KR-XXXXXX.",
         "Vào mục Bản quyền để gắn key, sau đó cài & mở plugin trực tiếp trong KR Center."

@@ -151,13 +151,28 @@ function renderProductPicker() {
   const box = document.querySelector('#gen-products');
   if (!box) return;
   box.innerHTML = PRODUCT_OPTIONS.map(([slug, name]) => `
-    <label class="prodChip"><input type="checkbox" value="${escapeHtml(slug)}"${slug === 'all' ? ' checked' : ''}><span>${escapeHtml(name)}</span></label>`).join('');
-  box.addEventListener('change', () => {
+    <label class="prodChip${slug === 'all' ? ' is-on' : ''}"><input type="checkbox" value="${escapeHtml(slug)}"${slug === 'all' ? ' checked' : ''}><span>${escapeHtml(name)}</span></label>`).join('');
+  box.addEventListener('change', (ev) => {
+    const changed = ev.target;
+    if (!changed || changed.type !== 'checkbox') return;
     const all = box.querySelector('input[value="all"]');
     const others = [...box.querySelectorAll('input:not([value="all"])')];
-    if (all.checked) others.forEach((i) => { i.checked = false; });
-    else if (others.some((i) => i.checked)) all.checked = false;
-    if (!all.checked && !others.some((i) => i.checked)) all.checked = true;
+
+    if (changed === all) {
+      // Chọn "Toàn bộ" -> bỏ các mục lẻ
+      if (all.checked) others.forEach((i) => { i.checked = false; });
+    } else if (changed.checked) {
+      // Chọn sản phẩm lẻ -> bỏ "Toàn bộ"
+      all.checked = false;
+    }
+
+    // Tối thiểu phải chọn 1
+    if (!all.checked && !others.some((i) => i.checked)) changed.checked = true;
+
+    // Đồng bộ màu cam cho chip
+    [...box.querySelectorAll('input')].forEach((inp) => {
+      inp.closest('.prodChip').classList.toggle('is-on', inp.checked);
+    });
   });
 }
 

@@ -27,9 +27,8 @@
   .u417-pl{position:absolute;left:0;right:0;top:0;height:40px;border-radius:11px;background:#252d36;
     box-shadow:inset 0 0 0 1px #333c46,inset 3px 0 0 #e5640a;transform:translateY(var(--py,0px));
     transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
-  .u417-it{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:40px;padding:0 11px;
+  .u417-it{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:41px;cursor:pointer;padding:0 11px;
     border:0;border-radius:11px;background:none;color:#c7ced6;text-align:left;font-size:12.5px;font-weight:650;transition:color .2s}
-  .u417-it{cursor:pointer}
   .u417-it[aria-current="page"]{color:#fff}
   .u417-it svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .u417-it[aria-current="page"] svg{color:#e5640a}
@@ -61,8 +60,7 @@
     border:1px solid var(--line2);border-radius:99px;background:#fff;color:var(--text);font-size:11.5px;font-weight:650;cursor:pointer;transition:.15s}
   .prodChip:hover{border-color:var(--accent);background:var(--accentSoft);color:var(--accent)}
   .prodChip input{position:absolute;opacity:0;pointer-events:none}
-  .prodChip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
-  .u417-it:hover,.u417-it[aria-current="page"]{background:#252d36;color:#fff}
+  .prodChip.is-on,.prodChip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
   .u417-it svg{transition:color .2s}
 </style>
   <script src="api-config.js"></script>
