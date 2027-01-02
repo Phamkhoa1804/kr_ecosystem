@@ -17,7 +17,12 @@
     "symbol": "ai",
     "icon": "./assets/plugins/kr_center.svg",
     "tone": "orange",
-    "tags": ["Quản lý", "Bản quyền", "KR UID", "v1.0.11"],
+    "tags": [
+      "Quản lý",
+      "Bản quyền",
+      "KR UID",
+      "v1.0.11"
+    ],
     "releases": [
       {
         "version": "1.0.11",
@@ -37,12 +42,16 @@
           "Header bo góc, đồng bộ khung với nội dung bên dưới.",
           "Kiểm tra giấy phép theo mã máy liên kết (tự liên kết khi còn chỗ).",
           "Sửa lỗi đăng nhập do hằng số HTTP của SketchUp.",
-          "Nút sao chép mã ngay sau khi tạo key.", "Cập nhật plugin đã cài không cần nhập lại key khi key hết hạn.",
+          "Nút sao chép mã ngay sau khi tạo key.",
+          "Cập nhật plugin đã cài không cần nhập lại key khi key hết hạn.",
           "Tự đồng bộ giấy phép mỗi 2 phút khi đang mở."
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt KR Center",
       "steps": [
@@ -75,7 +84,11 @@
     "symbol": "ai",
     "icon": "./assets/plugins/kr_ai_mcp.svg",
     "tone": "orange",
-    "tags": ["AI", "MCP", "v1.0.7"],
+    "tags": [
+      "AI",
+      "MCP",
+      "v1.0.7"
+    ],
     "releases": [
       {
         "version": "1.0.7",
@@ -97,7 +110,10 @@
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt & sử dụng nhanh",
       "steps": [
@@ -115,46 +131,57 @@
     "id": "kr-layout",
     "name": "KR Layout",
     "slug": "kr_layout",
-    "version": "2.5.7",
+    "version": "2.5.8",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
       "label": "Bản quyền theo số máy",
       "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
-      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+      "tiers": {
+        "1": 50000,
+        "2": 75000,
+        "5": 125000
+      }
     },
     "category": "architecture",
     "categoryLabel": "Nội thất & Dàn trang",
     "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
-    "status": "Phiên bản v2.5.7",
+    "status": "Phiên bản v2.5.8",
     "symbol": "architecture",
     "icon": "./assets/plugins/kr_layout.svg",
     "tone": "orange",
-    "tags": ["Nội thất", "Dàn trang", "DXF/PDF", "v2.5.7"],
+    "tags": [
+      "Nội thất",
+      "Dàn trang",
+      "DXF/PDF",
+      "v2.5.8"
+    ],
     "releases": [
       {
-        "version": "2.5.7",
-        "status": "Phiên bản v2.5.7",
+        "version": "2.5.8",
+        "status": "Phiên bản v2.5.8",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Layout v2.5.7",
-            "meta": "v2.5.7 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_layout/2.5.7/kr_layout_v2.5.7.rbz",
-            "download": "kr_layout_v2.5.7.rbz",
+            "label": "KR Layout v2.5.8",
+            "meta": "v2.5.8 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_layout/2.5.8/kr_layout_v2.5.8.rbz",
+            "download": "kr_layout_v2.5.8.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Hiển thị giấy phép ngay trong Cài đặt (đã kích hoạt / thời gian còn lại).",
-          "Yêu cầu đăng nhập KR Center và key đã liên kết đúng máy.",
-          "Kiểm tra giấy phép định kỳ khi đang sử dụng.",
-          "Tối ưu dung lượng gói cài đặt.", "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
+          "Đồng bộ hiển thị thời hạn bản quyền (vĩnh viễn / còn lại theo ngày giờ) giữa dòng Giấy phép và khung Bản quyền cho cả KR Layout & KR Concept.",
+          "Nút Kiểm tra lại kết nối trực tiếp Cloudflare để đồng bộ trạng thái bản quyền theo thời gian thực cho cả 2 cửa sổ Layout và Concept.",
+          "Hoàn thiện nút Mở KR Center và Mua bản quyền trong phần Cài đặt."
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt & sử dụng nhanh KR Layout",
       "steps": [
@@ -179,7 +206,11 @@
       "isFree": false,
       "label": "Bản quyền theo số máy",
       "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
-      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+      "tiers": {
+        "1": 50000,
+        "2": 75000,
+        "5": 125000
+      }
     },
     "category": "architecture",
     "categoryLabel": "Kiến trúc",
@@ -188,7 +219,11 @@
     "symbol": "architecture",
     "icon": "./assets/plugins/kr_architect.svg",
     "tone": "charcoal",
-    "tags": ["Kiến trúc", "Mô hình 3D", "v2.7.0"],
+    "tags": [
+      "Kiến trúc",
+      "Mô hình 3D",
+      "v2.7.0"
+    ],
     "releases": [
       {
         "version": "2.7.0",
@@ -207,11 +242,15 @@
         "updates": [
           "Bản phát hành đầu tiên trên KR Ecosystem.",
           "Cài đặt và cập nhật trực tiếp qua KR Center.",
-          "Tối ưu dung lượng gói cài đặt.", "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
+          "Tối ưu dung lượng gói cài đặt.",
+          "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt KR Architect",
       "steps": [
@@ -219,7 +258,9 @@
         "Gắn key KR Architect trong KR Center → Bản quyền.",
         "Mở KR Architect từ menu Extensions trong SketchUp."
       ],
-      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+      "notes": [
+        "Bản quyền tính theo số máy (1 / 2 / 5 máy)."
+      ]
     }
   },
   {
@@ -232,7 +273,11 @@
       "isFree": false,
       "label": "Bản quyền theo số máy",
       "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
-      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+      "tiers": {
+        "1": 50000,
+        "2": 75000,
+        "5": 125000
+      }
     },
     "category": "building",
     "categoryLabel": "Xây dựng",
@@ -241,7 +286,11 @@
     "symbol": "build",
     "icon": "./assets/plugins/kr_build.png",
     "tone": "sand",
-    "tags": ["Triển khai", "Xây dựng", "v1.5.0"],
+    "tags": [
+      "Triển khai",
+      "Xây dựng",
+      "v1.5.0"
+    ],
     "releases": [
       {
         "version": "1.5.0",
@@ -264,7 +313,10 @@
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt KR Build",
       "steps": [
@@ -272,7 +324,9 @@
         "Gắn key KR Build trong KR Center → Bản quyền.",
         "Mở KR Build từ menu Extensions trong SketchUp."
       ],
-      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+      "notes": [
+        "Bản quyền tính theo số máy (1 / 2 / 5 máy)."
+      ]
     }
   },
   {
@@ -285,7 +339,11 @@
       "isFree": false,
       "label": "Bản quyền theo số máy",
       "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
-      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+      "tiers": {
+        "1": 50000,
+        "2": 75000,
+        "5": 125000
+      }
     },
     "category": "roofing",
     "categoryLabel": "Mái",
@@ -294,7 +352,11 @@
     "symbol": "roof",
     "icon": "./assets/plugins/kr_smartroof.svg",
     "tone": "green",
-    "tags": ["Mái", "Kiến trúc", "v3.0.39"],
+    "tags": [
+      "Mái",
+      "Kiến trúc",
+      "v3.0.39"
+    ],
     "releases": [
       {
         "version": "3.0.39",
@@ -317,7 +379,10 @@
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt KR SmartRoof",
       "steps": [
@@ -325,7 +390,9 @@
         "Gắn key KR SmartRoof trong KR Center → Bản quyền.",
         "Mở từ menu Plugins → KR Smart Roof trong SketchUp."
       ],
-      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+      "notes": [
+        "Bản quyền tính theo số máy (1 / 2 / 5 máy)."
+      ]
     }
   },
   {
@@ -338,7 +405,11 @@
       "isFree": false,
       "label": "Bản quyền theo số máy",
       "note": "Dùng thử 3 ngày · 1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
-      "tiers": { "1": 50000, "2": 75000, "5": 125000 }
+      "tiers": {
+        "1": 50000,
+        "2": 75000,
+        "5": 125000
+      }
     },
     "category": "structure",
     "categoryLabel": "Kết cấu",
@@ -347,7 +418,11 @@
     "symbol": "steel",
     "icon": "./assets/plugins/kr_steel_estimator.svg",
     "tone": "blue",
-    "tags": ["Kết cấu thép", "Dự toán", "v2.1.0"],
+    "tags": [
+      "Kết cấu thép",
+      "Dự toán",
+      "v2.1.0"
+    ],
     "releases": [
       {
         "version": "2.1.0",
@@ -370,7 +445,10 @@
         ]
       }
     ],
-    "archive": { "packages": [], "documents": [] },
+    "archive": {
+      "packages": [],
+      "documents": []
+    },
     "guide": {
       "title": "Hướng dẫn cài đặt KR Steel Estimator",
       "steps": [
@@ -378,7 +456,9 @@
         "Gắn key trong KR Center → Bản quyền.",
         "Mở từ menu Extensions → KR Steel (Thống kê thép)."
       ],
-      "notes": ["Bản quyền tính theo số máy (1 / 2 / 5 máy)."]
+      "notes": [
+        "Bản quyền tính theo số máy (1 / 2 / 5 máy)."
+      ]
     }
   }
 ]
