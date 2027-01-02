@@ -127,7 +127,7 @@
     "id": "kr-layout",
     "name": "KR Layout",
     "slug": "kr_layout",
-    "version": "2.5.9",
+    "version": "2.5.10",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
@@ -142,7 +142,7 @@
     "category": "architecture",
     "categoryLabel": "Nội thất & Dàn trang",
     "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
-    "status": "Phiên bản v2.5.9",
+    "status": "Phiên bản v2.5.10",
     "symbol": "architecture",
     "icon": "./assets/plugins/kr_layout.svg",
     "tone": "orange",
@@ -150,26 +150,26 @@
       "Nội thất",
       "Dàn trang",
       "DXF/PDF",
-      "v2.5.9"
+      "v2.5.10"
     ],
     "releases": [
       {
-        "version": "2.5.9",
-        "status": "Phiên bản v2.5.9",
+        "version": "2.5.10",
+        "status": "Phiên bản v2.5.10",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Layout v2.5.9",
-            "meta": "v2.5.9 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_layout/2.5.9/kr_layout_v2.5.9.rbz",
-            "download": "kr_layout_v2.5.9.rbz",
+            "label": "KR Layout v2.5.10",
+            "meta": "v2.5.10 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_layout/2.5.10/kr_layout_v2.5.10.rbz",
+            "download": "kr_layout_v2.5.10.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Đồng bộ phiên bản giao diện & Ruby (2.5.9), loại bỏ hoàn toàn thanh cảnh báo lệch phiên bản.",
-          "Thay thế hộp thoại bản quyền bằng popup không viền WPF thuần trên Windows (chỉ còn tấm thẻ bo tròn, không khung Chrome, không ảnh hưởng cửa sổ SketchUp)."
+          "Sửa khởi chạy popup không viền WPF trên Windows qua WScript.Shell (không khung ngoài, không nháy cửa sổ đen).",
+          "Tăng lề thoáng dưới cho nút Không / Có và tắt khung focus đen khi popup vừa mở."
         ]
       }
     ],
