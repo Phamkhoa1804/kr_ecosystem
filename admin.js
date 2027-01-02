@@ -105,7 +105,57 @@ async function reloadAll() {
     loadAdminUsers(document.querySelector('#search-users').value.trim()),
     loadAdminResets()
   ]);
+  await loadAdminHistory(document.querySelector('#search-licenses').value.trim());
 }
+
+// Lịch sử: key đã thu hồi hoặc hết hạn. Có thể xoá khỏi hệ thống.
+async function loadAdminHistory(q = '') {
+  const body = document.querySelector('#admin-history-body');
+  if (!body) return;
+  const query = q ? `?q=${encodeURIComponent(q)}` : '';
+  try {
+    const { licenses } = await apiFetch(`/api/admin/licenses${query}`);
+    const now = Date.now();
+    const hist = licenses.filter((l) => l.status === 'revoked' || (l.expires_at && new Date(l.expires_at).getTime() <= now));
+    const keys = new Set(hist.map((l) => l.license_key));
+
+    // Ẩn các key này khỏi bảng “đang hiệu lực” để không trùng lặp
+    [].forEach.call(document.querySelectorAll('#admin-licenses-body tr'), (tr) => {
+      const code = tr.querySelector('code');
+      if (code && keys.has(code.textContent.trim())) tr.hidden = true;
+    });
+
+    body.innerHTML = hist.map((l) => `
+      <tr>
+        <td><code>${escapeHtml(l.license_key)}</code></td>
+        <td>${escapeHtml(l.product_name || l.product_slug)}</td>
+        <td>${l.kr_uid ? `<code>${escapeHtml(l.kr_uid)}</code>` : '<i>—</i>'}</td>
+        <td>${escapeHtml(formatDate(l.revoked_at || l.expires_at))}</td>
+        <td>${l.revoke_reason ? escapeHtml(l.revoke_reason) : '<i>—</i>'}</td>
+        <td><span class="badge badge-${l.status === 'revoked' ? 'revoked' : 'expired'}">${l.status === 'revoked' ? 'Đã thu hồi' : 'Hết hạn'}</span></td>
+        <td>
+          <button class="btn btn-outline btn-sm" type="button" data-status-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}" data-new-status="active">Mở khoá</button>
+          <button class="btn btn-danger btn-sm" type="button" data-delete-id="${escapeHtml(l.id)}" data-license-key="${escapeHtml(l.license_key)}">Xoá</button>
+        </td>
+      </tr>`).join('') || '<tr><td colspan="7">Chưa có key nào trong lịch sử.</td></tr>';
+  } catch (err) {
+    body.innerHTML = `<tr><td colspan="7">${escapeHtml(err.message)}</td></tr>`;
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  const del = e.target.closest('[data-delete-id]');
+  if (!del) return;
+  if (!confirm(`Xoá vĩnh viễn key ${del.dataset.licenseKey}?\nHành động này không thể hoàn tác.`)) return;
+  del.disabled = true;
+  try {
+    await apiFetch(`/api/admin/licenses/${encodeURIComponent(del.dataset.deleteId)}`, { method: 'DELETE' });
+    await reloadAll();
+  } catch (err) {
+    alert(err.message);
+    del.disabled = false;
+  }
+});
 
 const PLAN_PRESETS = {
   lifetime_1: { plan: 'lifetime', devices: 1, days: '' },

@@ -1009,6 +1009,23 @@ export default {
       }
 
       const adminLicMatch = path.match(/^\/api\/admin\/licenses\/([^/]+)$/);
+      if (adminLicMatch && method === 'DELETE') {
+        const auth = await requireAdmin(request, env, cors);
+        if (auth.error) return auth.error;
+
+        const licenseId = adminLicMatch[1];
+        const lic = await env.DB.prepare('SELECT * FROM licenses WHERE id = ?').bind(licenseId).first();
+        if (!lic) return json({ error: 'Không tìm thấy key.' }, 404, cors);
+        if (lic.status !== 'revoked') {
+          return json({ error: 'Chỉ xoá được key đã thu hồi. Hãy thu hồi key trước.' }, 400, cors);
+        }
+
+        await env.DB.prepare('DELETE FROM license_activations WHERE license_id = ?').bind(licenseId).run();
+        await env.DB.prepare('DELETE FROM licenses WHERE id = ?').bind(licenseId).run();
+        await writeAudit(env, auth.user.id, 'admin_delete_license', 'license', licenseId, lic.license_key);
+        return json({ ok: true, license_key: lic.license_key }, 200, cors);
+      }
+
       if (adminLicMatch && method === 'PATCH') {
         const auth = await requireAdmin(request, env, cors);
         if (auth.error) return auth.error;
