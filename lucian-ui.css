@@ -348,10 +348,7 @@ html{scroll-padding-top:80px}
 .u408-theme-btn.u219-tg .u219-moon{opacity:0;transform:rotate(90deg)}
 :root[data-theme="dark"] .u408-theme-btn.u219-tg .u219-sun{opacity:0;transform:rotate(-90deg)}
 :root[data-theme="dark"] .u408-theme-btn.u219-tg .u219-moon{opacity:1;transform:rotate(0deg)}
-::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-image-pair(root){isolation:auto}
-::view-transition-old(root){z-index:var(--vt-old-z,1)}
-::view-transition-new(root){z-index:var(--vt-new-z,9999)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media (prefers-reduced-motion: reduce){
   .u408-theme-btn.u219-tg svg{transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}

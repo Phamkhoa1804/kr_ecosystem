@@ -40,6 +40,16 @@
   }
 
   // Lucian #219: Tối -> Sáng tỏa ra từ tâm nút; Sáng -> Tối thu lại vào tâm nút
+  function setVtOrder(oldZ, newZ) {
+    let st = document.querySelector('#kr-vt-order');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'kr-vt-order';
+      document.head.appendChild(st);
+    }
+    st.textContent = `::view-transition-old(root){z-index:${oldZ};animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:${newZ};animation:none;mix-blend-mode:normal}`;
+  }
+
   function toggleThemeWithReveal(btn) {
     const goingDark = !isDarkTheme();
     const next = goingDark ? 'dark' : 'light';
@@ -56,9 +66,7 @@
       Math.max(cx, window.innerWidth - cx),
       Math.max(cy, window.innerHeight - cy)
     );
-    const rootEl = document.documentElement;
-    rootEl.style.setProperty('--vt-old-z', goingDark ? '9999' : '1');
-    rootEl.style.setProperty('--vt-new-z', goingDark ? '1' : '9999');
+    setVtOrder(goingDark ? 9999 : 1, goingDark ? 1 : 9999);
     const vt = document.startViewTransition(() => {
       applyTheme(next);
     });
@@ -72,7 +80,7 @@
           `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
         ];
     vt.ready.then(() => {
-      rootEl.animate(
+      document.documentElement.animate(
         { clipPath: clipFrames },
         {
           duration: 700,
@@ -82,10 +90,6 @@
         }
       );
     }).catch(() => {});
-    vt.finished.finally(() => {
-      rootEl.style.removeProperty('--vt-old-z');
-      rootEl.style.removeProperty('--vt-new-z');
-    });
   }
   applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
