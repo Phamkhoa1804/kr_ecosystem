@@ -39,12 +39,38 @@
     }
   }
 
-  // Lucian #219: cả 2 chiều Sáng <-> Tối đều tỏa tròn mượt từ tâm nút bấm
+  // Lucian #219: Tối -> Sáng tỏa ra từ tâm nút; Sáng -> Tối thu lại vào tâm nút
+  // Dùng @keyframes CSS trực tiếp trong #kr-vt-order (fill-mode: both) để chạy ngay từ frame 0,
+  // không bị trễ microtask của vt.ready và không nháy màn hình khi bấm nhiều lần liên tiếp.
   let themeTransitioning = false;
+
+  function applyVtKeyframes(goingDark, cx, cy, endRadius) {
+    let st = document.querySelector('#kr-vt-order');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'kr-vt-order';
+      document.head.appendChild(st);
+    }
+    const x = cx.toFixed(1);
+    const y = cy.toFixed(1);
+    const r = endRadius.toFixed(1);
+    if (goingDark) {
+      st.textContent =
+        `@keyframes kr-vt-clip{from{clip-path:circle(${r}px at ${x}px ${y}px)}to{clip-path:circle(0px at ${x}px ${y}px)}}` +
+        `::view-transition-old(root){z-index:9999;animation:kr-vt-clip 700ms cubic-bezier(.65,0,.35,1) both;mix-blend-mode:normal}` +
+        `::view-transition-new(root){z-index:1;animation:none;mix-blend-mode:normal}`;
+    } else {
+      st.textContent =
+        `@keyframes kr-vt-clip{from{clip-path:circle(0px at ${x}px ${y}px)}to{clip-path:circle(${r}px at ${x}px ${y}px)}}` +
+        `::view-transition-old(root){z-index:1;animation:none;mix-blend-mode:normal}` +
+        `::view-transition-new(root){z-index:9999;animation:kr-vt-clip 700ms cubic-bezier(.65,0,.35,1) both;mix-blend-mode:normal}`;
+    }
+  }
 
   function toggleThemeWithReveal(btn) {
     if (themeTransitioning) return;
-    const next = isDarkTheme() ? 'light' : 'dark';
+    const goingDark = !isDarkTheme();
+    const next = goingDark ? 'dark' : 'light';
     localStorage.setItem(THEME_KEY, next);
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || typeof document.startViewTransition !== 'function' || !btn) {
@@ -52,32 +78,17 @@
       return;
     }
     themeTransitioning = true;
-    const r = btn.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
+    const rect = btn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
     const endRadius = Math.hypot(
       Math.max(cx, window.innerWidth - cx),
       Math.max(cy, window.innerHeight - cy)
     );
+    applyVtKeyframes(goingDark, cx, cy, endRadius);
     const vt = document.startViewTransition(() => {
       applyTheme(next);
     });
-    vt.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
-            `circle(${endRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
-          ]
-        },
-        {
-          duration: 700,
-          easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
-          fill: 'both',
-          pseudoElement: '::view-transition-new(root)'
-        }
-      );
-    }).catch(() => {});
     vt.finished.finally(() => {
       themeTransitioning = false;
     });
