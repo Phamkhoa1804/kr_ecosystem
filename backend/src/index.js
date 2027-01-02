@@ -231,12 +231,14 @@ async function guardRbzDownload(request, env, path, cors) {
   const { results: licenses } = await env.DB.prepare(
     `SELECT l.* FROM licenses l
      WHERE l.user_id = ?
+       AND l.deleted_at IS NULL
        AND l.status = 'active'
-       AND (l.product_slug = 'all' OR l.product_slug = ?)
+       AND (l.product_slug = 'all' OR l.product_slug = ?
+            OR instr(',' || COALESCE(l.product_slugs,'') || ',', ',' || ? || ',') > 0)
        AND (l.expires_at IS NULL OR l.expires_at > strftime('%Y-%m-%dT%H:%M:%SZ','now'))
      ORDER BY CASE WHEN l.product_slug = 'all' THEN 0 ELSE 1 END, l.created_at`
   )
-    .bind(user.id, slug)
+    .bind(user.id, slug, slug)
     .all();
 
   if (!licenses || !licenses.length) {
@@ -291,11 +293,13 @@ async function guardRbzDownload(request, env, path, cors) {
     `SELECT l.id FROM licenses l
      JOIN license_activations a ON a.license_id = l.id
      WHERE l.user_id = ? AND a.machine_id = ? AND a.is_active = 1
+       AND l.deleted_at IS NULL
        AND l.status <> 'revoked'
-       AND (l.product_slug = 'all' OR l.product_slug = ?)
+       AND (l.product_slug = 'all' OR l.product_slug = ?
+            OR instr(',' || COALESCE(l.product_slugs,'') || ',', ',' || ? || ',') > 0)
      LIMIT 1`
   )
-    .bind(user.id, machineId, slug)
+    .bind(user.id, machineId, slug, slug)
     .all();
 
   if (boundAny && boundAny.length) return null;
@@ -764,6 +768,7 @@ export default {
            FROM licenses l
            LEFT JOIN products p ON p.slug = l.product_slug
            WHERE l.user_id = ?
+             AND l.deleted_at IS NULL
            ORDER BY l.created_at DESC`
         )
           .bind(auth.user.id)
@@ -954,7 +959,10 @@ export default {
         if (auth.error) return auth.error;
 
         const body = await readJson(request);
-        const productSlug = String(body?.product_slug || 'all').trim();
+        const rawList = Array.isArray(body?.product_slugs) ? body.product_slugs : [];
+        const picked = rawList.map((x) => String(x || '').trim()).filter((x) => x && PRODUCT_PREFIXES[x]);
+        const productSlug = String(body?.product_slug || (picked.length && !picked.includes('all') ? picked[0] : 'all')).trim();
+        const storedSlugs = picked.length && !picked.includes('all') ? picked.join(',') : null;
         const plan = String(body?.plan || 'pro').trim();
         const maxDevices = Math.min(20, Math.max(1, Number(body?.max_devices || 1)));
         const durationDays = body?.duration_days === null || body?.duration_days === '' ? null : Number(body?.duration_days);
@@ -987,10 +995,10 @@ export default {
           const licId = crypto.randomUUID();
           const licKey = await generateUniqueLicenseKey(env, productSlug);
           await env.DB.prepare(
-            `INSERT INTO licenses (id, license_key, user_id, product_slug, plan, max_devices, status, expires_at, note, created_by)
-             VALUES (?, ?, ?, ?, ?, ?, 'active', ?, ?, ?)`
+            `INSERT INTO licenses (id, license_key, user_id, product_slug, product_slugs, plan, max_devices, status, expires_at, note, created_by)
+             VALUES (?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?)`
           )
-            .bind(licId, licKey, assignedUserId, productSlug, plan, maxDevices, expiresAt, note, auth.user.kr_uid)
+            .bind(licId, licKey, assignedUserId, productSlug, storedSlugs, plan, maxDevices, expiresAt, note, auth.user.kr_uid)
             .run();
 
           created.push({
@@ -1020,10 +1028,11 @@ export default {
           return json({ error: 'Chỉ xoá được key đã thu hồi. Hãy thu hồi key trước.' }, 400, cors);
         }
 
-        await env.DB.prepare('DELETE FROM license_activations WHERE license_id = ?').bind(licenseId).run();
-        await env.DB.prepare('DELETE FROM licenses WHERE id = ?').bind(licenseId).run();
-        await writeAudit(env, auth.user.id, 'admin_delete_license', 'license', licenseId, lic.license_key);
-        return json({ ok: true, license_key: lic.license_key }, 200, cors);
+        await env.DB.prepare('UPDATE licenses SET deleted_at = ?, updated_at = ? WHERE id = ?')
+          .bind(nowIso(), nowIso(), licenseId)
+          .run();
+        await writeAudit(env, auth.user.id, 'admin_archive_license', 'license', licenseId, lic.license_key);
+        return json({ ok: true, archived: true, license_key: lic.license_key }, 200, cors);
       }
 
       if (adminLicMatch && method === 'PATCH') {

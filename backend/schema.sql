@@ -45,6 +45,8 @@ CREATE TABLE IF NOT EXISTS licenses (
   expires_at TEXT,
   note TEXT NOT NULL DEFAULT '',
   created_by TEXT,
+  deleted_at TEXT,
+  product_slugs TEXT,
   revoke_reason TEXT,
   revoked_at TEXT,
   revoked_by TEXT,

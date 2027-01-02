@@ -29,7 +29,7 @@
     transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
   .u417-it{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:40px;padding:0 11px;
     border:0;border-radius:11px;background:none;color:#c7ced6;text-align:left;font-size:12.5px;font-weight:650;transition:color .2s}
-  .u417-it:hover{color:#fff}
+  .u417-it{cursor:pointer}
   .u417-it[aria-current="page"]{color:#fff}
   .u417-it svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .u417-it[aria-current="page"] svg{color:#e5640a}
@@ -55,7 +55,16 @@
   :root[data-theme="dark"] .revoke-dialog{background:var(--ux-surface);border-color:var(--ux-line);color:var(--ux-ink)}
   :root[data-theme="dark"] .revoke-dialog .field textarea{background:var(--ux-surface-2);border-color:var(--ux-line);color:var(--ux-ink)}
   @media (max-width:900px){.adm-shell{flex-direction:column}.u417-sb{width:100%!important}.u417-tg{display:none}}
-  </style>
+  
+  .prodChips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
+  .prodChip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;
+    border:1px solid var(--line2);border-radius:99px;background:#fff;color:var(--text);font-size:11.5px;font-weight:650;cursor:pointer;transition:.15s}
+  .prodChip:hover{border-color:var(--accent);background:var(--accentSoft);color:var(--accent)}
+  .prodChip input{position:absolute;opacity:0;pointer-events:none}
+  .prodChip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+  .u417-it:hover,.u417-it[aria-current="page"]{background:#252d36;color:#fff}
+  .u417-it svg{transition:color .2s}
+</style>
   <script src="api-config.js"></script>
   <script src="site-header.js" defer></script>
   <script src="admin.js" defer></script>
@@ -88,10 +97,10 @@
         </div>
         <ul class="u417-nav" id="adm-nav">
           <li class="u417-pl" aria-hidden="true"></li>
-          <li><button class="u417-it" type="button" data-admin-page="generate" aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="u417-lb">Tạo Key</span></button></li>
-          <li><button class="u417-it" type="button" data-admin-page="licenses">
+          <li><button class="u417-it" type="button" data-admin-page="licenses" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h8M16.5 12v3M19.5 12v2"/></svg><span class="u417-lb">Key hiệu lực</span></button></li>
+          <li><button class="u417-it" type="button" data-admin-page="generate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="u417-lb">Tạo Key</span></button></li>
           <li><button class="u417-it" type="button" data-admin-page="history">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span class="u417-lb">Lịch sử key</span></button></li>
           <li><button class="u417-it" type="button" data-admin-page="users">
@@ -107,23 +116,14 @@
 
     <main class="adm-main">
       <!-- TẠO KEY -->
-      <section class="adm-page on" id="pg-generate">
+      <section class="adm-page" id="pg-generate">
         <section class="panel">
-          <h2 class="panel-title">Tạo Key kích hoạt mới</h2>
+          <h2 class="panel-title">Tạo Key</h2>
           <form class="form-grid" id="gen-form">
             <div class="form-grid-2">
               <div class="field">
-                <label for="gen-product">Sản phẩm</label>
-                <select id="gen-product">
-                  <option value="all">Toàn bộ hệ sinh thái KR (KREC)</option>
-                  <option value="kr_ai_mcp">KR AI MCP (KRAI)</option>
-                  <option value="kr_center">KR Center (KRCT)</option>
-                  <option value="kr_layout">KR Layout (KRLO)</option>
-                  <option value="kr_architect">KR Architect (KRAR)</option>
-                  <option value="kr_build">KR Build (KRBD)</option>
-                  <option value="kr_smartroof">KR SmartRoof (KRSR)</option>
-                  <option value="kr_steel_estimator">KR Steel Estimator (KRSE)</option>
-                </select>
+                <label>Sản phẩm (chọn nhiều = key combo)</label>
+                <div class="prodChips" id="gen-products"></div>
               </div>
               <div class="field">
                 <label for="gen-plan">Loại gói</label>
@@ -173,7 +173,7 @@
       </section>
 
       <!-- KEY HIỆU LỰC -->
-      <section class="adm-page" id="pg-licenses">
+      <section class="adm-page on" id="pg-licenses">
         <section class="stats-row">
           <div class="stat-box"><span>Tổng tài khoản</span><strong id="stat-users">0</strong></div>
           <div class="stat-box"><span>Tổng số Key</span><strong id="stat-licenses">0</strong></div>
@@ -205,7 +205,10 @@
       <section class="adm-page" id="pg-history">
         <section class="panel">
           <h2 class="panel-title">Lịch sử key (đã thu hồi / hết hạn)</h2>
-          <p style="margin:0 0 12px;color:var(--muted);font-size:12px">Key trong lịch sử không còn hiệu lực và không xuất hiện trong danh sách kích hoạt. Có thể mở khoá lại hoặc xoá vĩnh viễn.</p>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:12px">Key đã lưu trữ — ẩn khỏi danh sách hiệu lực và không thể xoá lại.</p>
+          <div class="toolbar-inline">
+            <input id="search-history" type="search" placeholder="Tìm theo key, KR UID hoặc email...">
+          </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
