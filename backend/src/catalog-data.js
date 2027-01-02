@@ -56,7 +56,7 @@ export const CATALOG = [
     "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
     "category": "architecture",
     "categoryLabel": "Nội thất & Dàn trang",
-    "latest_version": "2.5.3",
+    "latest_version": "2.5.4",
     "is_free": false,
     "price_label": "1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
     "tiers": {
@@ -66,7 +66,7 @@ export const CATALOG = [
     },
     "plan": "lifetime",
     "max_devices_hint": "1/2/5",
-    "download_path": "/files/sketchup/kr_layout/2.5.3/kr_layout_v2.5.3.rbz",
+    "download_path": "/files/sketchup/kr_layout/2.5.4/kr_layout_v2.5.4.rbz",
     "icon_path": "/assets/plugins/kr_layout.svg",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "requires_license": true,
@@ -74,7 +74,8 @@ export const CATALOG = [
       "Hiển thị giấy phép ngay trong Cài đặt (đã kích hoạt / thời gian còn lại).",
       "Yêu cầu đăng nhập KR Center và key đã liên kết đúng máy.",
       "Kiểm tra giấy phép định kỳ khi đang sử dụng.",
-      "Tối ưu dung lượng gói cài đặt."
+      "Tối ưu dung lượng gói cài đặt.",
+      "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
     ]
   },
   {
@@ -101,7 +102,8 @@ export const CATALOG = [
     "updates": [
       "Bản phát hành đầu tiên trên KR Ecosystem.",
       "Cài đặt và cập nhật trực tiếp qua KR Center.",
-      "Tối ưu dung lượng gói cài đặt."
+      "Tối ưu dung lượng gói cài đặt.",
+      "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
     ]
   },
   {

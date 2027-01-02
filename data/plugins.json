@@ -115,7 +115,7 @@
     "id": "kr-layout",
     "name": "KR Layout",
     "slug": "kr_layout",
-    "version": "2.5.3",
+    "version": "2.5.4",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
@@ -126,22 +126,22 @@
     "category": "architecture",
     "categoryLabel": "Nội thất & Dàn trang",
     "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
-    "status": "Phiên bản v2.5.3",
+    "status": "Phiên bản v2.5.4",
     "symbol": "architecture",
     "icon": "./assets/plugins/kr_layout.svg",
     "tone": "orange",
-    "tags": ["Nội thất", "Dàn trang", "DXF/PDF", "v2.5.3"],
+    "tags": ["Nội thất", "Dàn trang", "DXF/PDF", "v2.5.4"],
     "releases": [
       {
-        "version": "2.5.3",
-        "status": "Phiên bản v2.5.3",
+        "version": "2.5.4",
+        "status": "Phiên bản v2.5.4",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR Layout v2.5.3",
-            "meta": "v2.5.3 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_layout/2.5.3/kr_layout_v2.5.3.rbz",
-            "download": "kr_layout_v2.5.3.rbz",
+            "label": "KR Layout v2.5.4",
+            "meta": "v2.5.4 · 10,50 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_layout/2.5.4/kr_layout_v2.5.4.rbz",
+            "download": "kr_layout_v2.5.4.rbz",
             "primary": true
           }
         ],
@@ -150,7 +150,7 @@
           "Hiển thị giấy phép ngay trong Cài đặt (đã kích hoạt / thời gian còn lại).",
           "Yêu cầu đăng nhập KR Center và key đã liên kết đúng máy.",
           "Kiểm tra giấy phép định kỳ khi đang sử dụng.",
-          "Tối ưu dung lượng gói cài đặt."
+          "Tối ưu dung lượng gói cài đặt.", "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
         ]
       }
     ],
@@ -207,7 +207,7 @@
         "updates": [
           "Bản phát hành đầu tiên trên KR Ecosystem.",
           "Cài đặt và cập nhật trực tiếp qua KR Center.",
-          "Tối ưu dung lượng gói cài đặt."
+          "Tối ưu dung lượng gói cài đặt.", "Hộp thoại nhắc giấy phép mới (không viền, chỉ Có/Không)."
         ]
       }
     ],
