@@ -341,3 +341,50 @@ document.querySelector('#btn-admin-reload').addEventListener('click', reloadAll)
     location.replace('login.html');
   }
 })();
+
+/* ---------- Lucian #417: sidebar tabs cho trang quản trị ---------- */
+(function initAdmin417() {
+  const root = document.querySelector('#adm417');
+  const nav = document.querySelector('#adm-nav');
+  if (!root || !nav) return;
+
+  const rail = nav.querySelector('.u417-pl');
+  const items = [...nav.querySelectorAll('.u417-it')];
+
+  function slide() {
+    const cur = nav.querySelector('[aria-current="page"]');
+    if (cur && rail) rail.style.setProperty('--py', `${cur.parentNode.offsetTop}px`);
+  }
+
+  function go(page) {
+    items.forEach((b) => b.setAttribute('aria-current', b.dataset.adminPage === page ? 'page' : 'false'));
+    document.querySelectorAll('.adm-page').forEach((p) => {
+      p.classList.toggle('on', p.id === `pg-${page}`);
+    });
+    slide();
+  }
+
+  items.forEach((b) => {
+    b.addEventListener('click', () => go(b.dataset.adminPage));
+    b.addEventListener('keydown', (e) => {
+      const i = items.indexOf(b);
+      const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : null;
+      if (to === null || !items[to]) return;
+      e.preventDefault();
+      items[to].focus();
+    });
+  });
+
+  const toggle = document.querySelector('#adm-rail-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const on = root.classList.toggle('is-rail');
+      this.setAttribute('aria-expanded', String(!on));
+      setTimeout(slide, 320);
+    });
+  }
+
+  window.addEventListener('resize', slide);
+  requestAnimationFrame(slide);
+})();
+

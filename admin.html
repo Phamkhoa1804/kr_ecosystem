@@ -11,12 +11,50 @@
   <link rel="stylesheet" href="lucian-tokens.css">
   <link rel="stylesheet" href="lucian-ui.css">
   <style>
+  /* Lucian #417 sidebar (bản admin) */
+  .adm-shell{display:flex;gap:16px;max-width:1300px;margin:0 auto;padding:18px 20px 64px;align-items:flex-start}
+  .u417{position:relative;flex:none}
+  .u417-sb{position:relative;width:228px;padding:12px 10px;border-radius:20px;background:#1d232a;color:#fff;
+    box-shadow:0 18px 38px -28px rgba(10,16,24,.6);transition:width .6s cubic-bezier(.3,1.3,.45,1)}
+  .u417.is-rail .u417-sb{width:64px}
+  .u417-hd{display:flex;align-items:center;gap:10px;height:38px;padding-left:6px;margin-bottom:10px}
+  .u417-mk{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:#fff;padding:4px;overflow:hidden}
+  .u417-mk img{width:100%;height:100%;object-fit:contain}
+  .u417-lb{white-space:nowrap;overflow:hidden;transition:opacity .3s var(--ux-ease) .12s,transform .45s var(--ux-ease) .1s}
+  .u417.is-rail .u417-lb{opacity:0;transform:translateX(-8px);transition:opacity .15s,transform .25s}
+  .u417-hd b{font-size:13.5px;font-weight:800}
+  .u417-nav{position:relative;margin:0;padding:0;list-style:none}
+  .u417-pl{position:absolute;left:0;right:0;top:0;height:40px;border-radius:11px;background:#252d36;
+    box-shadow:inset 0 0 0 1px #333c46,inset 3px 0 0 #e5640a;transform:translateY(var(--py,0px));
+    transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
+  .u417-it{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:40px;padding:0 11px;
+    border:0;border-radius:11px;background:none;color:#c7ced6;text-align:left;font-size:12.5px;font-weight:650;transition:color .2s}
+  .u417-it:hover{color:#fff}
+  .u417-it[aria-current="page"]{color:#fff}
+  .u417-it svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .u417-it[aria-current="page"] svg{color:#e5640a}
+  .u417-it .u417-lb{flex:1}
+  .u417-bd{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e5640a;color:#fff;
+    font-size:10px;font-weight:800;line-height:18px;text-align:center}
+  .u417.is-rail .u417-bd{display:none}
+  .u417-tg{position:absolute;right:-11px;top:22px;z-index:3;display:grid;place-items:center;width:24px;height:24px;
+    border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(20,25,30,.14),0 2px 6px -2px rgba(10,16,24,.4);color:#4a545e;
+    transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .2s}
+  .u417-tg:hover{color:#e5640a;transform:scale(1.12)}
+  .u417-tg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+    transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+  .u417.is-rail .u417-tg svg{transform:rotate(180deg)}
+  .adm-main{flex:1;min-width:0}
+  .adm-page{display:none}
+  .adm-page.on{display:block;animation:fade .2s ease-out}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   .revoke-dialog{position:fixed;width:min(440px,calc(100vw - 32px));padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);box-shadow:0 22px 80px rgba(16,25,32,.22)}
   .revoke-dialog::backdrop{background:rgba(18,24,29,.48);backdrop-filter:blur(2px)}
   .revoke-dialog .field textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text);font-size:13px;line-height:1.5;resize:vertical;font-family:inherit}
   .revoke-dialog .field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(229,100,10,.12)}
   :root[data-theme="dark"] .revoke-dialog{background:var(--ux-surface);border-color:var(--ux-line);color:var(--ux-ink)}
   :root[data-theme="dark"] .revoke-dialog .field textarea{background:var(--ux-surface-2);border-color:var(--ux-line);color:var(--ux-ink)}
+  @media (max-width:900px){.adm-shell{flex-direction:column}.u417-sb{width:100%!important}.u417-tg{display:none}}
   </style>
   <script src="api-config.js"></script>
   <script src="site-header.js" defer></script>
@@ -25,12 +63,12 @@
 <body>
   <div id="site-header-mount"></div>
 
-  <main class="portal-main">
+  <div class="portal-main" style="padding-bottom:0">
     <div class="portal-head">
       <div>
         <p class="section-kicker">KR ECOSYSTEM · ADMIN CONSOLE</p>
         <h1>Quản trị Tài khoản & Key kích hoạt</h1>
-        <p>Tạo key kích hoạt, gán key theo mã định danh <code>KR-XXXXXX</code>, gia hạn hoặc thu hồi bản quyền.</p>
+        <p>Tạo key, gán theo mã định danh <code>KR-XXXXXX</code>, gia hạn, thu hồi và lưu trữ lịch sử.</p>
       </div>
       <div class="portal-head-actions">
         <button class="btn btn-outline" type="button" id="btn-admin-reload">Tải lại dữ liệu</button>
@@ -38,168 +76,185 @@
     </div>
 
     <div class="form-msg is-error" id="admin-gate-msg" hidden></div>
+  </div>
 
-    <div id="admin-app" hidden>
-      <section class="stats-row">
-        <div class="stat-box"><span>Tổng tài khoản</span><strong id="stat-users">0</strong></div>
-        <div class="stat-box"><span>Tổng số Key</span><strong id="stat-licenses">0</strong></div>
-        <div class="stat-box"><span>Key đang hoạt động</span><strong id="stat-active">0</strong></div>
-        <div class="stat-box"><span>Thiết bị kích hoạt</span><strong id="stat-devices">0</strong></div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel-title">Tạo Key kích hoạt mới</h2>
-        <form class="form-grid" id="gen-form">
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="gen-product">Sản phẩm</label>
-              <select id="gen-product">
-                <option value="all">Toàn bộ hệ sinh thái KR (KREC)</option>
-                <option value="kr_ai_mcp">KR AI MCP (KRAI)</option>
-                <option value="kr_center">KR Center (KRCT)</option>
-                <option value="kr_layout">KR Layout (KRLO)</option>
-                <option value="kr_architect">KR Architect (KRAR)</option>
-                <option value="kr_build">KR Build (KRBD)</option>
-                <option value="kr_smartroof">KR SmartRoof (KRSR)</option>
-                <option value="kr_steel_estimator">KR Steel Estimator (KRSE)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="gen-plan">Loại gói</label>
-              <select id="gen-plan">
-                <option value="lifetime_1">1 máy</option>
-                <option value="lifetime_2">2 máy</option>
-                <option value="lifetime_5">5 máy (Studio)</option>
-                <option value="trial">Trial · Dùng thử (3 ngày)</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="gen-days">Số ngày sử dụng (để trống = không thời hạn)</label>
-              <input id="gen-days" type="number" min="1" placeholder="Để trống = không thời hạn">
-            </div>
-            <div class="field">
-              <label for="gen-devices">Số máy tối đa</label>
-              <input id="gen-devices" type="number" min="1" max="20" value="1">
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="gen-qty">Số lượng key cần tạo</label>
-              <input id="gen-qty" type="number" min="1" max="50" value="1">
-            </div>
-            <div class="field">
-              <label for="gen-assign">Gán sẵn cho KR UID / Email (tùy chọn)</label>
-              <input id="gen-assign" type="text" placeholder="Để trống hoặc nhập KR-7M4P9X">
-            </div>
-          </div>
-          <div class="field">
-            <label for="gen-note">Ghi chú (tùy chọn)</label>
-            <input id="gen-note" type="text" placeholder="VD: Khách chuyển khoản gói Pro 1 tháng">
-          </div>
-          <div>
-            <button class="btn btn-primary" type="submit">Tạo Key kích hoạt</button>
-          </div>
-        </form>
-        <div class="form-msg" id="gen-msg" hidden></div>
-        <div class="generated-keys" id="generated-keys-box" hidden>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <b>Key vừa tạo</b>
-            <button class="btn btn-primary btn-sm" type="button" id="btn-copy-generated">Sao chép mã</button>
-          </div>
-          <pre id="generated-keys-text"></pre>
+  <div class="adm-shell" id="admin-app" hidden>
+    <!-- Lucian UX/UI Prompt #417 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#417 -->
+    <div class="u417" id="adm417">
+      <aside class="u417-sb" aria-label="Điều hướng quản trị">
+        <div class="u417-hd">
+          <span class="u417-mk" aria-hidden="true"><img src="assets/kr-khoareal-mark.svg" alt="KR"></span>
+          <b class="u417-lb">KR Admin</b>
         </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel-title">Danh sách Key kích hoạt</h2>
-        <div class="toolbar-inline">
-          <input id="search-licenses" type="search" placeholder="Tìm theo key, KR UID hoặc email...">
-          <button class="btn btn-outline btn-sm" type="button" id="btn-search-licenses">Tìm</button>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>License Key</th>
-                <th>Sản phẩm / Gói</th>
-                <th>Tài khoản</th>
-                <th>Máy</th>
-                <th>Hết hạn</th>
-                <th>Trạng thái</th>
-                <th>Thao tác</th>
-              </tr>
-            </thead>
-            <tbody id="admin-licenses-body"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel-title">Danh sách Tài khoản</h2>
-        <div class="toolbar-inline">
-          <input id="search-users" type="search" placeholder="Tìm theo KR UID, email hoặc họ tên...">
-          <button class="btn btn-outline btn-sm" type="button" id="btn-search-users">Tìm</button>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>KR UID</th>
-                <th>Email</th>
-                <th>Họ tên / SĐT</th>
-                <th>Số Key</th>
-                <th>Vai trò</th>
-                <th>Ngày tạo</th>
-              </tr>
-            </thead>
-            <tbody id="admin-users-body"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel-title">Mã xác nhận Email (Đăng ký / Đổi Email / Quên mật khẩu)</h2>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>KR UID</th>
-                <th>Email</th>
-                <th>Mục đích</th>
-                <th>Mã 6 số</th>
-                <th>Trạng thái</th>
-                <th>Hết hạn</th>
-              </tr>
-            </thead>
-            <tbody id="admin-resets-body"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel-title">Lịch sử key (đã thu hồi / hết hạn)</h2>
-        <datalist id="noop"></datalist>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>License Key</th>
-                <th>Sản phẩm</th>
-                <th>Tài khoản</th>
-                <th>Thời điểm</th>
-                <th>Lý do thu hồi</th>
-                <th>Trạng thái</th>
-                <th>Thao tác</th>
-              </tr>
-            </thead>
-            <tbody id="admin-history-body"></tbody>
-          </table>
-        </div>
-      </section>
+        <ul class="u417-nav" id="adm-nav">
+          <li class="u417-pl" aria-hidden="true"></li>
+          <li><button class="u417-it" type="button" data-admin-page="generate" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="u417-lb">Tạo Key</span></button></li>
+          <li><button class="u417-it" type="button" data-admin-page="licenses">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h8M16.5 12v3M19.5 12v2"/></svg><span class="u417-lb">Key hiệu lực</span></button></li>
+          <li><button class="u417-it" type="button" data-admin-page="history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span class="u417-lb">Lịch sử key</span></button></li>
+          <li><button class="u417-it" type="button" data-admin-page="users">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="u417-lb">Tài khoản</span></button></li>
+          <li><button class="u417-it" type="button" data-admin-page="codes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span class="u417-lb">Mã xác nhận</span></button></li>
+        </ul>
+        <button class="u417-tg" type="button" id="adm-rail-toggle" aria-expanded="true" aria-label="Thu gọn thanh bên">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>
+        </button>
+      </aside>
     </div>
-  </main>
+
+    <main class="adm-main">
+      <!-- TẠO KEY -->
+      <section class="adm-page on" id="pg-generate">
+        <section class="panel">
+          <h2 class="panel-title">Tạo Key kích hoạt mới</h2>
+          <form class="form-grid" id="gen-form">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="gen-product">Sản phẩm</label>
+                <select id="gen-product">
+                  <option value="all">Toàn bộ hệ sinh thái KR (KREC)</option>
+                  <option value="kr_ai_mcp">KR AI MCP (KRAI)</option>
+                  <option value="kr_center">KR Center (KRCT)</option>
+                  <option value="kr_layout">KR Layout (KRLO)</option>
+                  <option value="kr_architect">KR Architect (KRAR)</option>
+                  <option value="kr_build">KR Build (KRBD)</option>
+                  <option value="kr_smartroof">KR SmartRoof (KRSR)</option>
+                  <option value="kr_steel_estimator">KR Steel Estimator (KRSE)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gen-plan">Loại gói</label>
+                <select id="gen-plan">
+                  <option value="lifetime_1">1 máy</option>
+                  <option value="lifetime_2">2 máy</option>
+                  <option value="lifetime_5">5 máy (Studio)</option>
+                  <option value="trial">Trial · Dùng thử (3 ngày)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="gen-days">Số ngày sử dụng (để trống = không thời hạn)</label>
+                <input id="gen-days" type="number" min="1" placeholder="Để trống = không thời hạn">
+              </div>
+              <div class="field">
+                <label for="gen-devices">Số máy tối đa</label>
+                <input id="gen-devices" type="number" min="1" max="20" value="1">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="gen-qty">Số lượng key cần tạo</label>
+                <input id="gen-qty" type="number" min="1" max="50" value="1">
+              </div>
+              <div class="field">
+                <label for="gen-assign">Gán sẵn cho KR UID / Email (tùy chọn)</label>
+                <input id="gen-assign" type="text" placeholder="Để trống hoặc nhập KR-7M4P9X">
+              </div>
+            </div>
+            <div class="field">
+              <label for="gen-note">Ghi chú (tùy chọn)</label>
+              <input id="gen-note" type="text" placeholder="VD: Khách chuyển khoản gói 2 máy">
+            </div>
+            <div><button class="btn btn-primary" type="submit">Tạo Key kích hoạt</button></div>
+          </form>
+          <div class="form-msg" id="gen-msg" hidden></div>
+          <div class="generated-keys" id="generated-keys-box" hidden>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <b>Key vừa tạo</b>
+              <button class="btn btn-primary btn-sm" type="button" id="btn-copy-generated">Sao chép mã</button>
+            </div>
+            <pre id="generated-keys-text"></pre>
+          </div>
+        </section>
+      </section>
+
+      <!-- KEY HIỆU LỰC -->
+      <section class="adm-page" id="pg-licenses">
+        <section class="stats-row">
+          <div class="stat-box"><span>Tổng tài khoản</span><strong id="stat-users">0</strong></div>
+          <div class="stat-box"><span>Tổng số Key</span><strong id="stat-licenses">0</strong></div>
+          <div class="stat-box"><span>Key đang hoạt động</span><strong id="stat-active">0</strong></div>
+          <div class="stat-box"><span>Thiết bị kích hoạt</span><strong id="stat-devices">0</strong></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Danh sách Key kích hoạt</h2>
+          <div class="toolbar-inline">
+            <input id="search-licenses" type="search" placeholder="Tìm theo key, KR UID hoặc email...">
+            <button class="btn btn-outline btn-sm" type="button" id="btn-search-licenses">Tìm</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>License Key</th><th>Sản phẩm / Gói</th><th>Tài khoản</th><th>Máy</th>
+                  <th>Hết hạn</th><th>Trạng thái</th><th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-licenses-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- LỊCH SỬ -->
+      <section class="adm-page" id="pg-history">
+        <section class="panel">
+          <h2 class="panel-title">Lịch sử key (đã thu hồi / hết hạn)</h2>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:12px">Key trong lịch sử không còn hiệu lực và không xuất hiện trong danh sách kích hoạt. Có thể mở khoá lại hoặc xoá vĩnh viễn.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>License Key</th><th>Sản phẩm</th><th>Tài khoản</th><th>Thời điểm</th>
+                  <th>Lý do thu hồi</th><th>Trạng thái</th><th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-history-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- TÀI KHOẢN -->
+      <section class="adm-page" id="pg-users">
+        <section class="panel">
+          <h2 class="panel-title">Danh sách Tài khoản</h2>
+          <div class="toolbar-inline">
+            <input id="search-users" type="search" placeholder="Tìm theo KR UID, email hoặc họ tên...">
+            <button class="btn btn-outline btn-sm" type="button" id="btn-search-users">Tìm</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>KR UID</th><th>Email</th><th>Họ tên / SĐT</th><th>Số Key</th><th>Vai trò</th><th>Ngày tạo</th></tr>
+              </thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- MÃ XÁC NHẬN -->
+      <section class="adm-page" id="pg-codes">
+        <section class="panel">
+          <h2 class="panel-title">Mã xác nhận Email (Đăng ký / Đổi Email / Quên mật khẩu)</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>KR UID</th><th>Email</th><th>Mục đích</th><th>Mã 6 số</th><th>Trạng thái</th><th>Hết hạn</th></tr>
+              </thead>
+              <tbody id="admin-resets-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
 
   <dialog class="revoke-dialog" id="revoke-dialog" aria-labelledby="revoke-title">
     <button class="dialog-close" type="button" data-close-revoke aria-label="Đóng hộp thoại thu hồi">×</button>
