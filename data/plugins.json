@@ -327,7 +327,7 @@
     "id": "kr-smartroof",
     "name": "KR SmartRoof",
     "slug": "kr_smartroof",
-    "version": "3.0.39",
+    "version": "3.0.40",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "pricing": {
       "isFree": false,
@@ -342,34 +342,34 @@
     "category": "roofing",
     "categoryLabel": "Mái",
     "description": "Bộ công cụ dành cho quy trình thiết kế và triển khai mái trong SketchUp.",
-    "status": "Phiên bản v3.0.39",
+    "status": "Phiên bản v3.0.40",
     "symbol": "roof",
     "icon": "./assets/plugins/kr_smartroof.svg",
     "tone": "green",
     "tags": [
       "Mái",
       "Kiến trúc",
-      "v3.0.39"
+      "v3.0.40"
     ],
     "releases": [
       {
-        "version": "3.0.39",
-        "status": "Phiên bản v3.0.39",
+        "version": "3.0.40",
+        "status": "Phiên bản v3.0.40",
         "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
         "packages": [
           {
-            "label": "KR SmartRoof v3.0.39",
-            "meta": "v3.0.39 · 21,27 MB · Gói cài đặt SketchUp (.rbz)",
-            "href": "./files/sketchup/kr_smartroof/3.0.39/kr_smartroof_v3.0.39.rbz",
-            "download": "kr_smartroof_v3.0.39.rbz",
+            "label": "KR SmartRoof v3.0.40",
+            "meta": "v3.0.40 · 21,28 MB · Gói cài đặt SketchUp (.rbz)",
+            "href": "./files/sketchup/kr_smartroof/3.0.40/kr_smartroof_v3.0.40.rbz",
+            "download": "kr_smartroof_v3.0.40.rbz",
             "primary": true
           }
         ],
         "documents": [],
         "updates": [
-          "Bản phát hành đầu tiên trên KR Ecosystem.",
-          "Bộ thư viện ngói và tôn mái kèm mô hình xem trước.",
-          "Cài đặt và cập nhật trực tiếp qua KR Center."
+          "Đồng bộ giấy phép trực tiếp với KR Center & Cloudflare (hiển thị đúng trạng thái Vĩnh viễn / thời gian còn lại trong Cài đặt · Thông tin).",
+          "Hiển thị hộp thoại nhắc bản quyền không viền WPF (chỉ nổi trên SketchUp) khi chưa có giấy phép, bị thu hồi hoặc hết hạn.",
+          "Hỗ trợ mở nhanh từ KR Center và kiểm tra giấy phép định kỳ khi đang sử dụng."
         ]
       }
     ],
