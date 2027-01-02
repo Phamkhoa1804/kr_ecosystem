@@ -333,11 +333,15 @@ document.querySelector('#btn-admin-reload').addEventListener('click', reloadAll)
     if (cur && rail) rail.style.setProperty('--py', `${cur.parentNode.offsetTop}px`);
   }
   function go(page) {
-    items.forEach((b) => b.setAttribute('aria-current', b.dataset.adminPage === page ? 'page' : 'false'));
+    items.forEach((b) => {
+      if (b.dataset.adminPage === page) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
     document.querySelectorAll('.adm-page').forEach((p) => p.classList.toggle('on', p.id === `pg-${page}`));
     slide();
   }
   items.forEach((b) => {
+    b.setAttribute('title', b.querySelector('.u417-lb').textContent);
     b.addEventListener('click', () => go(b.dataset.adminPage));
     b.addEventListener('keydown', (e) => {
       const i = items.indexOf(b);
@@ -350,6 +354,7 @@ document.querySelector('#btn-admin-reload').addEventListener('click', reloadAll)
   if (tg) tg.addEventListener('click', function () {
     const on = root.classList.toggle('is-rail');
     this.setAttribute('aria-expanded', String(!on));
+    this.setAttribute('aria-label', on ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên');
     setTimeout(slide, 320);
   });
   window.addEventListener('resize', slide);
@@ -365,6 +370,7 @@ document.querySelector('#btn-admin-reload').addEventListener('click', reloadAll)
     const { user } = await apiFetch('/api/me');
     if (user.role !== 'admin') { location.replace('index.html'); return; }
     adminApp.hidden = false;
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     await reloadAll();
   } catch {
     localStorage.removeItem(TOKEN_KEY);
