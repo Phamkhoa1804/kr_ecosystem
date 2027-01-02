@@ -8,13 +8,13 @@ export const CATALOG = [
     "description": "Trung tâm quản lý Hệ sinh thái KR: đăng nhập tài khoản, mã định danh KR-XXXXXX, key bản quyền gắn với máy, cài đặt & cập nhật toàn bộ plugin KR trực tiếp trong SketchUp.",
     "category": "automation",
     "categoryLabel": "Quản lý hệ sinh thái",
-    "latest_version": "1.0.7",
+    "latest_version": "1.0.8",
     "is_free": true,
     "price_label": "Miễn phí",
     "tiers": null,
     "plan": "free",
     "max_devices_hint": null,
-    "download_path": "/files/sketchup/kr_center/1.0.7/kr_center_v1.0.7.rbz",
+    "download_path": "/files/sketchup/kr_center/1.0.8/kr_center_v1.0.8.rbz",
     "icon_path": "/assets/plugins/kr_center.svg",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "requires_license": false,
@@ -56,7 +56,7 @@ export const CATALOG = [
     "description": "Trình dàn trang bản vẽ đồ nội thất & Concept mặt bằng từ SketchUp: dự án, khung nhìn, mặt cắt, bộ kiểu Dim/Chữ/Ghi chú/Nét, ký hiệu 2D, thống kê cấu kiện; xuất DXF, PDF, Excel.",
     "category": "architecture",
     "categoryLabel": "Nội thất & Dàn trang",
-    "latest_version": "2.5.4",
+    "latest_version": "2.5.5",
     "is_free": false,
     "price_label": "1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
     "tiers": {
@@ -66,7 +66,7 @@ export const CATALOG = [
     },
     "plan": "lifetime",
     "max_devices_hint": "1/2/5",
-    "download_path": "/files/sketchup/kr_layout/2.5.4/kr_layout_v2.5.4.rbz",
+    "download_path": "/files/sketchup/kr_layout/2.5.5/kr_layout_v2.5.5.rbz",
     "icon_path": "/assets/plugins/kr_layout.svg",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "requires_license": true,
@@ -140,7 +140,7 @@ export const CATALOG = [
     "description": "Bộ công cụ dành cho quy trình thiết kế và triển khai mái trong SketchUp.",
     "category": "roofing",
     "categoryLabel": "Mái",
-    "latest_version": "0.0.0",
+    "latest_version": "3.0.39",
     "is_free": false,
     "price_label": "1 máy 50.000đ · 2 máy 75.000đ · 5 máy 125.000đ",
     "tiers": {
@@ -150,11 +150,15 @@ export const CATALOG = [
     },
     "plan": "lifetime",
     "max_devices_hint": "1/2/5",
-    "download_path": "",
+    "download_path": "/files/sketchup/kr_smartroof/3.0.39/kr_smartroof_v3.0.39.rbz",
     "icon_path": "/assets/plugins/kr_smartroof.svg",
     "compatibility": "SketchUp 2021 – 2026 (Windows / macOS)",
     "requires_license": true,
-    "updates": []
+    "updates": [
+      "Bản phát hành đầu tiên trên KR Ecosystem.",
+      "Bộ thư viện ngói và tôn mái kèm mô hình xem trước.",
+      "Cài đặt và cập nhật trực tiếp qua KR Center."
+    ]
   },
   {
     "slug": "kr_steel_estimator",

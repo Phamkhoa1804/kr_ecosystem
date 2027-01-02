@@ -357,7 +357,8 @@
   }
 
   function planLabel(plan) {
-    return ({ trial: 'Dùng thử 3 ngày', pro: 'Pro', lifetime: '', studio: 'Studio' })[plan] || plan || '';
+    const map = { trial: 'Dùng thử 3 ngày', pro: 'Pro', lifetime: '', studio: 'Studio' };
+    return Object.prototype.hasOwnProperty.call(map, plan) ? map[plan] : (plan || '');
   }
 
   async function loadLicenses() {

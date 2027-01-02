@@ -23,7 +23,8 @@ function formatDate(iso) {
 
 // Nhãn loại gói: không dùng chữ "Vĩnh viễn"/"lifetime" (để trống).
 function planText(plan) {
-  return ({ trial: 'Dùng thử', pro: 'Pro', studio: 'Studio', lifetime: '' })[plan] || plan || '';
+  const map = { trial: 'Dùng thử', pro: 'Pro', studio: 'Studio', lifetime: '' };
+  return Object.prototype.hasOwnProperty.call(map, plan) ? map[plan] : (plan || '');
 }
 
 async function apiFetch(path, options = {}) {
